@@ -1,0 +1,320 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/sobre-nos",
+      "destination": "/#sobre",
+      "statusCode": 301
+    },
+    {
+      "source": "/sobre-nos/",
+      "destination": "/#sobre",
+      "statusCode": 301
+    },
+    {
+      "source": "/disk-bateria",
+      "destination": "/#contato",
+      "statusCode": 301
+    },
+    {
+      "source": "/disk-bateria/",
+      "destination": "/#contato",
+      "statusCode": 301
+    },
+    {
+      "source": "/bateria-de-carro-moura",
+      "destination": "/?categoria=carro&busca=moura#modelos",
+      "statusCode": 301
+    },
+    {
+      "source": "/bateria-de-carro-moura/",
+      "destination": "/?categoria=carro&busca=moura#modelos",
+      "statusCode": 301
+    },
+    {
+      "source": "/bateria-de-carro-moura-agm",
+      "destination": "/?categoria=carro&busca=moura+agm#modelos",
+      "statusCode": 301
+    },
+    {
+      "source": "/bateria-de-carro-moura-agm/",
+      "destination": "/?categoria=carro&busca=moura+agm#modelos",
+      "statusCode": 301
+    },
+    {
+      "source": "/bateria-de-carro-moura-efb",
+      "destination": "/?categoria=carro&busca=moura+efb#modelos",
+      "statusCode": 301
+    },
+    {
+      "source": "/bateria-de-carro-moura-efb/",
+      "destination": "/?categoria=carro&busca=moura+efb#modelos",
+      "statusCode": 301
+    },
+    {
+      "source": "/bateria-carro-heliar",
+      "destination": "/?categoria=carro&busca=heliar#modelos",
+      "statusCode": 301
+    },
+    {
+      "source": "/bateria-carro-heliar/",
+      "destination": "/?categoria=carro&busca=heliar#modelos",
+      "statusCode": 301
+    },
+    {
+      "source": "/bateria-de-carro-heliar-agm",
+      "destination": "/?categoria=carro&busca=heliar+agm#modelos",
+      "statusCode": 301
+    },
+    {
+      "source": "/bateria-de-carro-heliar-agm/",
+      "destination": "/?categoria=carro&busca=heliar+agm#modelos",
+      "statusCode": 301
+    },
+    {
+      "source": "/bateria-de-carro-heliar-efb",
+      "destination": "/?categoria=carro&busca=heliar+efb#modelos",
+      "statusCode": 301
+    },
+    {
+      "source": "/bateria-de-carro-heliar-efb/",
+      "destination": "/?categoria=carro&busca=heliar+efb#modelos",
+      "statusCode": 301
+    },
+    {
+      "source": "/bateria-carro-strada",
+      "destination": "/?categoria=carro&busca=strada#modelos",
+      "statusCode": 301
+    },
+    {
+      "source": "/bateria-carro-strada/",
+      "destination": "/?categoria=carro&busca=strada#modelos",
+      "statusCode": 301
+    },
+    {
+      "source": "/bateria-carro-america",
+      "destination": "/?categoria=carro&busca=america#modelos",
+      "statusCode": 301
+    },
+    {
+      "source": "/bateria-carro-america/",
+      "destination": "/?categoria=carro&busca=america#modelos",
+      "statusCode": 301
+    },
+    {
+      "source": "/bateria-carro-duralight",
+      "destination": "/?categoria=carro&busca=duralight#modelos",
+      "statusCode": 301
+    },
+    {
+      "source": "/bateria-carro-duralight/",
+      "destination": "/?categoria=carro&busca=duralight#modelos",
+      "statusCode": 301
+    },
+    {
+      "source": "/bateria-carro-eletran",
+      "destination": "/?categoria=carro&busca=eletran#modelos",
+      "statusCode": 301
+    },
+    {
+      "source": "/bateria-carro-eletran/",
+      "destination": "/?categoria=carro&busca=eletran#modelos",
+      "statusCode": 301
+    },
+    {
+      "source": "/bateria-de-carro-zetta",
+      "destination": "/?categoria=carro&busca=zetta#modelos",
+      "statusCode": 301
+    },
+    {
+      "source": "/bateria-de-carro-zetta/",
+      "destination": "/?categoria=carro&busca=zetta#modelos",
+      "statusCode": 301
+    },
+    {
+      "source": "/bateria-moto-heliar",
+      "destination": "/?categoria=moto&busca=heliar#modelos",
+      "statusCode": 301
+    },
+    {
+      "source": "/bateria-moto-heliar/",
+      "destination": "/?categoria=moto&busca=heliar#modelos",
+      "statusCode": 301
+    },
+    {
+      "source": "/bateria-moto-moura",
+      "destination": "/?categoria=moto&busca=moura#modelos",
+      "statusCode": 301
+    },
+    {
+      "source": "/bateria-moto-moura/",
+      "destination": "/?categoria=moto&busca=moura#modelos",
+      "statusCode": 301
+    },
+    {
+      "source": "/bateria-caminhao-eletran",
+      "destination": "/?categoria=pesado&busca=eletran#modelos",
+      "statusCode": 301
+    },
+    {
+      "source": "/bateria-caminhao-eletran/",
+      "destination": "/?categoria=pesado&busca=eletran#modelos",
+      "statusCode": 301
+    },
+    {
+      "source": "/bateria-caminhao-heliar",
+      "destination": "/?categoria=pesado&busca=heliar#modelos",
+      "statusCode": 301
+    },
+    {
+      "source": "/bateria-caminhao-heliar/",
+      "destination": "/?categoria=pesado&busca=heliar#modelos",
+      "statusCode": 301
+    },
+    {
+      "source": "/bateria-caminhao-moura",
+      "destination": "/?categoria=pesado&busca=moura#modelos",
+      "statusCode": 301
+    },
+    {
+      "source": "/bateria-caminhao-moura/",
+      "destination": "/?categoria=pesado&busca=moura#modelos",
+      "statusCode": 301
+    },
+    {
+      "source": "/bateria-caminhao-strada",
+      "destination": "/?categoria=pesado&busca=strada#modelos",
+      "statusCode": 301
+    },
+    {
+      "source": "/bateria-caminhao-strada/",
+      "destination": "/?categoria=pesado&busca=strada#modelos",
+      "statusCode": 301
+    },
+    {
+      "source": "/bateria-van-eletran",
+      "destination": "/?categoria=utilitario&busca=eletran#modelos",
+      "statusCode": 301
+    },
+    {
+      "source": "/bateria-van-eletran/",
+      "destination": "/?categoria=utilitario&busca=eletran#modelos",
+      "statusCode": 301
+    },
+    {
+      "source": "/bateria-van-heliar",
+      "destination": "/?categoria=utilitario&busca=heliar#modelos",
+      "statusCode": 301
+    },
+    {
+      "source": "/bateria-van-heliar/",
+      "destination": "/?categoria=utilitario&busca=heliar#modelos",
+      "statusCode": 301
+    },
+    {
+      "source": "/bateria-para-van-moura",
+      "destination": "/?categoria=utilitario&busca=moura#modelos",
+      "statusCode": 301
+    },
+    {
+      "source": "/bateria-para-van-moura/",
+      "destination": "/?categoria=utilitario&busca=moura#modelos",
+      "statusCode": 301
+    },
+    {
+      "source": "/bateria-estacionaria-heliar",
+      "destination": "/#contato",
+      "statusCode": 301
+    },
+    {
+      "source": "/bateria-estacionaria-heliar/",
+      "destination": "/#contato",
+      "statusCode": 301
+    },
+    {
+      "source": "/bateria-estacionaria-moura",
+      "destination": "/#contato",
+      "statusCode": 301
+    },
+    {
+      "source": "/bateria-estacionaria-moura/",
+      "destination": "/#contato",
+      "statusCode": 301
+    },
+    {
+      "source": "/bateria-para-nobreak-heliar",
+      "destination": "/#contato",
+      "statusCode": 301
+    },
+    {
+      "source": "/bateria-para-nobreak-heliar/",
+      "destination": "/#contato",
+      "statusCode": 301
+    },
+    {
+      "source": "/bateria-para-nobreak-moura",
+      "destination": "/#contato",
+      "statusCode": 301
+    },
+    {
+      "source": "/bateria-para-nobreak-moura/",
+      "destination": "/#contato",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog-bateria-para-carro",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog-bateria-para-carro/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/quais-sao-as-baterias-de-carro-mais-vendidas-02",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/quais-sao-as-baterias-de-carro-mais-vendidas-02/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/quais-sao-as-baterias-de-carro-mais-vendidas-da-heliar-2",
+      "destination": "/?categoria=carro&busca=heliar#modelos",
+      "statusCode": 301
+    },
+    {
+      "source": "/quais-sao-as-baterias-de-carro-mais-vendidas-da-heliar-2/",
+      "destination": "/?categoria=carro&busca=heliar#modelos",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/baterias",
+      "destination": "/#produtos",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/baterias/",
+      "destination": "/#produtos",
+      "statusCode": 301
+    },
+    {
+      "source": "/feed",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/feed/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-sitemap.xml",
+      "destination": "/sitemap.xml",
+      "statusCode": 301
+    }
+  ]
+}

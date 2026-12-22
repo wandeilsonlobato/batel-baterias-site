@@ -6,6 +6,15 @@ import { BotaoWhats } from "./Botao";
 import { Revelar, TituloSecao } from "./Revelar";
 
 const POR_PAGINA = 8;
+const IDS: CategoriaId[] = ["carro", "moto", "utilitario", "pesado"];
+/** Sem acento e em minúsculas, para a busca achar "america" em "América". */
+const normal = (t: string) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+/** Filtro inicial vindo da URL (?categoria=carro&busca=moura), usado pelos redirecionamentos das páginas antigas. */
+const daUrl = () => {
+  const q = new URLSearchParams(typeof window === "undefined" ? "" : window.location.search);
+  const c = q.get("categoria") as CategoriaId | null;
+  return { cat: c && IDS.includes(c) ? c : ("carro" as CategoriaId), busca: q.get("busca") ?? "" };
+};
 const FOTO: Record<CategoriaId, string> = {
   carro: "/img/fotos/card-carro.webp", moto: "/img/fotos/card-moto.webp",
   utilitario: "/img/fotos/card-van.webp", pesado: "/img/fotos/card-caminhao.webp",
@@ -80,15 +89,15 @@ function CartaoProduto({ p }: { p: Produto }) {
 }
 
 export function Produtos() {
-  const [cat, setCat] = useState<CategoriaId>("carro");
-  const [busca, setBusca] = useState("");
+  const [cat, setCat] = useState<CategoriaId>(() => daUrl().cat);
+  const [busca, setBusca] = useState(() => daUrl().busca);
   const [qtd, setQtd] = useState(POR_PAGINA);
 
   const lista = useMemo(() => {
-    const termo = busca.trim().toLowerCase();
+    const termo = normal(busca.trim());
     const num = /^\d+$/.test(termo) ? Number(termo) : null;
     return doCategoria(cat)
-      .filter((p) => !termo || (num !== null ? p.ah === num : `${p.marca} ${p.modelo}`.toLowerCase().includes(termo)))
+      .filter((p) => !termo || (num !== null ? p.ah === num : normal(`${p.marca} ${p.modelo}`).includes(termo)))
       .sort((a, b) => a.ah - b.ah);
   }, [cat, busca]);
 
@@ -110,7 +119,7 @@ export function Produtos() {
           ))}
         </div>
 
-        <div id="modelos" className="mt-12 scroll-mt-20">
+        <div id="modelos" className="mt-12 scroll-mt-4">
           <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
             <div>
               <h3 className="titulo text-xl md:text-2xl">Baterias para <span>{CATEGORIAS.find((c) => c.id === cat)!.titulo.replace("Baterias para ", "")}</span></h3>
