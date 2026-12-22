@@ -1,4 +1,4 @@
-/** Busca a planilha (Google ou, no computador de desenvolvimento, o arquivo local) e guarda por 20 segundos. */
+/** Busca a planilha (Google ou, no computador de desenvolvimento, o arquivo local) e guarda por 3 segundos. */
 import { readFile } from "node:fs/promises";
 import { lerPlanilha } from "./ler.js";
 
@@ -8,7 +8,7 @@ export async function buscarSite() {
   const local = process.env.PLANILHA_ARQUIVO;
   const id = (process.env.PLANILHA_ID ?? "").match(/\/d\/([\w-]+)/)?.[1] ?? process.env.PLANILHA_ID;
   if (!local && !id) return null;
-  if (guardada && Date.now() - quando < (local ? 0 : 20_000)) return guardada;
+  if (guardada && Date.now() - quando < (local ? 0 : 3_000)) return guardada;
   try {
     let arquivo;
     if (local) arquivo = await readFile(local);

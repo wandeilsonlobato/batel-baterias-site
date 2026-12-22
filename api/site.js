@@ -5,7 +5,7 @@ export async function GET() {
   try {
     const dados = await buscarSite();
     return Response.json(dados ? { ligada: true, ...dados } : { ligada: false },
-      { headers: { "Cache-Control": "public, max-age=0, s-maxage=30, stale-while-revalidate=30" } });
+      { headers: { "Cache-Control": "public, max-age=0, s-maxage=5" } });
   } catch {
     return Response.json({ erro: "planilha indisponível" }, { status: 503, headers: { "Cache-Control": "no-store" } });
   }

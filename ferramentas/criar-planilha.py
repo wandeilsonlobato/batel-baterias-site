@@ -141,7 +141,7 @@ wc.sheet_properties.tabColor = PRETO
 wc.column_dimensions["A"].width, wc.column_dimensions["B"].width = 34, 100
 wc["A1"] = "Como mudar o site da Batel Baterias"
 wc["A1"].font = Font(name=F, size=16, bold=True, color=PRETO); wc.row_dimensions[1].height = 32
-wc["A2"] = "Mude a célula e espere cerca de 1 minuto. Depois atualize a página do site. Não precisa salvar."
+wc["A2"] = "Mude a célula e espere uns 10 segundos. Depois volte ao site ou atualize a página. Não precisa salvar."
 wc["A2"].font = Font(name=F, size=11, color="55575E")
 AJUDA = [
     ("Mudar ou colocar um preço", "Aba Produtos, coluna Preço. Escreva só o número: 410 ou 410,50. Apague o número para tirar o preço do site."),
