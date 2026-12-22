@@ -16,22 +16,27 @@ function CartaoCategoria({ id, ativo, aoVer }: { id: CategoriaId; ativo: boolean
   const c = CATEGORIAS.find((x) => x.id === id)!;
   const total = doCategoria(id).length;
   return (
-    <article className={`group flex h-full flex-col overflow-hidden rounded-2xl bg-white shadow-[0_10px_30px_-18px_rgb(23_21_21/.35)] transition-[transform,box-shadow] duration-300 hover:-translate-y-1.5 hover:shadow-[0_24px_44px_-20px_rgb(23_21_21/.45)] ${ativo ? "ring-2 ring-vermelho" : ""}`}>
-      <div className="relative aspect-[4/3] overflow-hidden bg-grafite">
-        <img src={FOTO[id]} alt="" loading="lazy" decoding="async" width={800} height={600}
-             className="size-full object-cover transition-transform duration-500 group-hover:scale-105" />
-        <div className="absolute inset-x-0 bottom-0 h-1 origin-left scale-x-0 bg-vermelho transition-transform duration-300 group-hover:scale-x-100" aria-hidden="true" />
-      </div>
-      <div className="flex flex-1 flex-col items-center gap-1 p-5 text-center">
-        <h3 className="font-titulo text-lg font-bold">{NOME[id]}</h3>
-        <p className="text-sm text-grafite/70">{total} modelos de bateria</p>
-        <p className="mt-1 flex-1 text-sm text-grafite/80">{c.texto}</p>
-        <BotaoWhats mensagem={MENSAGENS.categoria(c.titulo)} className="mt-4 min-h-10! w-full rounded-full! text-sm!"
-                    rotulo={`Solicitar orçamento de ${c.titulo.toLowerCase()} no WhatsApp`}>Solicitar Orçamento</BotaoWhats>
-        <button type="button" onClick={aoVer} aria-pressed={ativo}
-                className="mt-2 inline-flex min-h-10 items-center gap-1 text-sm font-semibold text-vermelho hover:underline underline-offset-4">
-          {ativo ? "Modelos abaixo" : "Ver modelos"}<ChevronDown className="size-4" aria-hidden="true" />
-        </button>
+    <article className={`group flex h-full flex-col overflow-hidden rounded-lg border bg-white transition-colors ${ativo ? "border-vermelho" : "border-black/8 hover:border-black/20"}`}>
+      <button type="button" onClick={aoVer} aria-pressed={ativo} className="block text-left" aria-label={`Ver modelos para ${NOME[id].toLowerCase()}`}>
+        <div className="aspect-[16/10] overflow-hidden bg-grafite">
+          <img src={FOTO[id]} alt="" loading="lazy" decoding="async" width={800} height={600}
+               className="size-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
+        </div>
+      </button>
+      <div className="flex flex-1 flex-col p-3 sm:p-4">
+        <div className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-2">
+          <h3 className="font-titulo text-[15px] font-semibold sm:text-[17px]">{NOME[id]}</h3>
+          <span className="text-xs text-prata">{total} modelos</span>
+        </div>
+        <p className="mt-1.5 flex-1 text-[13px] leading-relaxed text-grafite/75 max-sm:hidden">{c.texto}</p>
+        <div className="mt-auto flex flex-col-reverse items-stretch gap-1 pt-3 sm:flex-row sm:items-center sm:justify-between sm:gap-2 sm:pt-4">
+          <button type="button" onClick={aoVer} aria-pressed={ativo}
+                  className="inline-flex min-h-9 items-center justify-center gap-1 whitespace-nowrap text-[13px] font-semibold text-preto hover:text-vermelho">
+            {ativo ? "Exibindo" : "Ver modelos"}<ChevronDown className="size-3.5" aria-hidden="true" />
+          </button>
+          <BotaoWhats mensagem={MENSAGENS.categoria(c.titulo)} className="min-h-9! px-3! text-[13px]!"
+                      rotulo={`Solicitar orçamento de ${c.titulo.toLowerCase()} no WhatsApp`}>Orçamento</BotaoWhats>
+        </div>
       </div>
     </article>
   );
@@ -40,23 +45,26 @@ function CartaoCategoria({ id, ativo, aoVer }: { id: CategoriaId; ativo: boolean
 function CartaoProduto({ p }: { p: Produto }) {
   const nome = nomeProduto(p);
   return (
-    <li className="group flex flex-col rounded-2xl bg-white p-4 shadow-[0_8px_24px_-18px_rgb(23_21_21/.4)] transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_20px_40px_-20px_rgb(23_21_21/.5)]">
-      <div className="relative grid aspect-[5/4] place-items-center overflow-hidden rounded-xl bg-gelo p-4">
+    <li className="grid grid-cols-[96px_1fr] gap-x-3 rounded-lg border border-black/8 bg-white p-3 transition-colors hover:border-black/20 sm:flex sm:flex-col sm:p-3.5">
+      <div className="relative grid aspect-square place-items-center self-start overflow-hidden rounded-md bg-gelo p-2 sm:aspect-[4/3] sm:p-4">
         <img src={`/${p.foto}`} alt={`Bateria ${nome}`} loading="lazy" decoding="async" width={480} height={384}
-             className="max-h-full w-auto object-contain mix-blend-multiply transition-transform duration-300 group-hover:scale-105" />
-        {p.tecnologia !== "Comum" && <span className="absolute top-2.5 left-2.5 rounded-full bg-preto px-2.5 py-0.5 text-xs font-bold text-white">{p.tecnologia}</span>}
+             className="max-h-full w-auto object-contain mix-blend-multiply" />
+        {p.tecnologia !== "Comum" && <span className="absolute top-1.5 left-1.5 rounded bg-preto px-1.5 py-0.5 text-[11px] font-semibold text-white">{p.tecnologia}</span>}
       </div>
-      <p className="mt-4 text-xs font-semibold tracking-wide text-vermelho uppercase">{p.marca}</p>
-      <h3 className="font-titulo text-2xl font-extrabold">{p.modelo}</h3>
-      <dl className="mt-3 grid grid-cols-3 gap-2 border-t border-black/8 pt-3 text-sm">
-        <div><dt className="text-xs text-prata">Amperagem</dt><dd className="font-semibold tabular-nums">{p.ah} Ah</dd></div>
-        <div><dt className="text-xs text-prata">Partida</dt><dd className="font-semibold tabular-nums">{p.cca ? `${p.cca} CCA` : "—"}</dd></div>
-        <div><dt className="text-xs text-prata">Garantia</dt><dd className="font-semibold tabular-nums">{p.garantia} meses</dd></div>
+      <div className="flex min-w-0 flex-col">
+      <p className="text-xs font-medium text-prata sm:mt-3">{p.marca}</p>
+      <h3 className="font-titulo text-lg font-bold leading-tight">{p.modelo}</h3>
+      <dl className="mt-2 grid grid-cols-3 gap-2 border-t border-black/6 pt-2 text-[13px] sm:mt-3 sm:pt-3">
+        <div><dt className="text-[11px] text-prata">Amperagem</dt><dd className="font-semibold tabular-nums">{p.ah} Ah</dd></div>
+        <div><dt className="text-[11px] text-prata">Partida</dt><dd className="font-semibold tabular-nums">{p.cca ? `${p.cca} CCA` : "—"}</dd></div>
+        <div><dt className="text-[11px] text-prata">Garantia</dt><dd className="font-semibold tabular-nums">{p.garantia} meses</dd></div>
       </dl>
-      <p className="mt-2 text-xs text-prata">Medidas {p.medidas} cm</p>
-      <BotaoWhats mensagem={MENSAGENS.produto(nome)} className="mt-4 min-h-11! rounded-full! text-sm!" rotulo={`Consultar preço da bateria ${nome} no WhatsApp`}>
+      <p className="mt-2 text-[11px] text-prata">Medidas {p.medidas} cm</p>
+      <BotaoWhats mensagem={MENSAGENS.produto(nome)} variante="contorno-escuro" className="mt-3 min-h-9! text-[13px]! hover:border-vermelho! hover:bg-vermelho! hover:text-white!"
+                  rotulo={`Consultar preço da bateria ${nome} no WhatsApp`}>
         Consultar preço
       </BotaoWhats>
+      </div>
     </li>
   );
 }
@@ -80,67 +88,67 @@ export function Produtos() {
   };
 
   return (
-    <section id="produtos" aria-labelledby="produtos-titulo" className="relative bg-gelo px-5 py-20 md:px-8 md:py-28">
-      <div className="mx-auto max-w-7xl">
-        <TituloSecao id="produtos-titulo" linha1="Encontre a bateria certa" linha2="para seu veículo."
+    <section id="produtos" aria-labelledby="produtos-titulo" className="relative bg-gelo px-5 py-14 md:px-8 md:py-18">
+      <div className="mx-auto max-w-6xl">
+        <TituloSecao id="produtos-titulo" titulo="Encontre a bateria certa para seu veículo"
           texto="Oferecemos soluções para diversos tipos de veículos. Preço e disponibilidade você confirma direto no WhatsApp." />
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {CATEGORIAS.map((c, i) => (
-            <Revelar key={c.id} atraso={i * 90}>
+        <div className="mt-8 grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-4">
+          {CATEGORIAS.map((c) => (
+            <Revelar key={c.id}>
               <CartaoCategoria id={c.id} ativo={c.id === cat} aoVer={() => escolher(c.id, true)} />
             </Revelar>
           ))}
         </div>
 
-        <div id="modelos" className="mt-20 scroll-mt-24">
+        <div id="modelos" className="mt-12 scroll-mt-20">
           <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
             <div>
-              <h3 className="titulo text-2xl md:text-3xl">Baterias para <span className="text-vermelho">{CATEGORIAS.find((c) => c.id === cat)!.titulo.replace("Baterias para ", "")}</span></h3>
-              <p className="mt-1 text-grafite/70" aria-live="polite">{lista.length} {lista.length === 1 ? "modelo" : "modelos"}{busca && " encontrados"}</p>
+              <h3 className="titulo text-xl md:text-2xl">Baterias para <span>{CATEGORIAS.find((c) => c.id === cat)!.titulo.replace("Baterias para ", "")}</span></h3>
+              <p className="mt-1 text-[13px] text-grafite/70" aria-live="polite">{lista.length} {lista.length === 1 ? "modelo" : "modelos"}{busca && " encontrados"}</p>
             </div>
             <div className="flex flex-col gap-3 sm:flex-row">
-              <div role="tablist" aria-label="Tipo de veículo" className="flex gap-1 overflow-x-auto rounded-full bg-white p-1 shadow-sm">
+              <div role="tablist" aria-label="Tipo de veículo" className="flex gap-0.5 overflow-x-auto rounded-md border border-black/8 bg-white p-0.5">
                 {CATEGORIAS.map((c) => (
                   <button key={c.id} role="tab" aria-selected={c.id === cat} onClick={() => escolher(c.id)}
-                          className="min-h-10 shrink-0 rounded-full px-4 text-sm font-semibold text-grafite transition-colors hover:bg-gelo aria-selected:bg-vermelho aria-selected:text-white">
+                          className="min-h-9 shrink-0 rounded px-3.5 text-[13px] font-medium text-grafite transition-colors hover:bg-gelo aria-selected:bg-preto aria-selected:text-white">
                     {c.curto}
                   </button>
                 ))}
               </div>
               <label className="relative">
                 <span className="sr-only">Buscar por modelo, marca ou amperagem</span>
-                <Search className="pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2 text-prata" aria-hidden="true" />
+                <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-prata" aria-hidden="true" />
                 <input type="search" value={busca} onChange={(e) => { setBusca(e.target.value); setQtd(POR_PAGINA); }}
                        placeholder="Modelo ou Ah (ex.: 60)"
-                       className="min-h-12 w-full rounded-full border border-black/10 bg-white pr-4 pl-10 shadow-sm outline-none focus:border-vermelho sm:w-60" />
+                       className="min-h-10 w-full rounded-md border border-black/10 bg-white pr-3 pl-9 text-sm outline-none focus:border-preto sm:w-56" />
               </label>
             </div>
           </div>
 
           {lista.length === 0 ? (
-            <div className="mt-8 rounded-2xl bg-white p-8">
-              <p className="text-lg"><strong>Nenhum modelo encontrado com essa busca.</strong> Envie o modelo do seu veículo no WhatsApp que a equipe indica a bateria certa.</p>
+            <div className="mt-6 rounded-lg border border-black/8 bg-white p-6">
+              <p className="text-[15px]"><strong>Nenhum modelo encontrado com essa busca.</strong> Envie o modelo do seu veículo no WhatsApp que a equipe indica a bateria certa.</p>
               <div className="mt-5 flex flex-wrap gap-3">
-                <button type="button" onClick={() => setBusca("")} className="min-h-12 rounded-lg border-2 border-preto px-5 font-semibold hover:bg-preto hover:text-white">Limpar busca</button>
+                <button type="button" onClick={() => setBusca("")} className="min-h-11 rounded-md border border-preto/20 px-5 text-sm font-semibold hover:border-preto">Limpar busca</button>
                 <BotaoWhats mensagem={MENSAGENS.produtos}>Consultar no WhatsApp</BotaoWhats>
               </div>
             </div>
           ) : (
             <>
-              <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              <ul className="mt-6 grid gap-3 sm:grid-cols-2 md:gap-4 lg:grid-cols-4">
                 {lista.slice(0, qtd).map((p) => <CartaoProduto key={p.id} p={p} />)}
               </ul>
               {qtd < lista.length && (
-                <div className="mt-10 text-center">
+                <div className="mt-8 text-center">
                   <button type="button" onClick={() => setQtd((q) => q + POR_PAGINA)}
-                          className="min-h-12 rounded-full border-2 border-preto px-8 font-semibold transition-colors hover:bg-preto hover:text-white">
+                          className="min-h-10 rounded-md border border-preto/20 bg-white px-6 text-sm font-semibold transition-colors hover:border-preto">
                     Ver mais modelos ({lista.length - qtd})
                   </button>
                 </div>
               )}
             </>
           )}
-          <p className="mt-10 text-sm text-grafite/70">
+          <p className="mt-8 text-xs text-grafite/60">
             Dados técnicos da tabela de produtos da Batel. Fotos ilustrativas. Também temos baterias estacionárias e para nobreak: consulte no WhatsApp.
           </p>
         </div>

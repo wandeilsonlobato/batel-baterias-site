@@ -9,23 +9,23 @@ const NAV = [
   { href: "#sobre", rotulo: "Sobre a Empresa" }, { href: "#diferenciais", rotulo: "Diferenciais" },
   { href: "#contato", rotulo: "Contato" },
 ];
-const icone = "grid size-10 place-items-center rounded-lg bg-white/8 text-white transition-colors hover:bg-vermelho";
+const icone = "grid size-9 place-items-center rounded-md bg-white/8 text-white transition-colors hover:bg-vermelho";
 
 export function Rodape() {
   const dlg = useRef<HTMLDialogElement>(null);
   const e = EMPRESA.endereco;
   return (
-    <footer className="border-t border-white/8 bg-preto-2 px-5 pt-16 pb-28 text-white/65 md:px-8 md:pb-10">
-      <div className="mx-auto grid max-w-7xl gap-10 sm:grid-cols-2 lg:grid-cols-[1.2fr_1.4fr_0.8fr_1.2fr_0.8fr]">
-        <img src="/img/logo-clara.webp" alt="Batel Baterias" width={480} height={208} loading="lazy" className="h-16 w-auto" />
-        <p className="max-w-xs text-sm leading-relaxed">{EMPRESA.descricao}</p>
+    <footer className="border-t border-white/8 bg-preto-2 px-5 pt-12 pb-24 text-[13px] text-white/60 md:px-8 md:pb-8">
+      <div className="mx-auto grid max-w-6xl gap-8 sm:grid-cols-2 lg:grid-cols-[1.2fr_1.4fr_0.8fr_1.2fr_0.8fr]">
+        <img src="/img/logo-clara.webp" alt="Batel Baterias" width={480} height={208} loading="lazy" className="h-11 w-auto" />
+        <p className="max-w-xs leading-relaxed">{EMPRESA.descricao}</p>
         <nav aria-label="Rodapé">
           <h2 className="font-titulo text-sm font-bold text-white">Links</h2>
-          <ul className="mt-3 grid gap-1.5 text-sm">{NAV.map((l) => <li key={l.href}><a href={l.href} className="hover:text-white">{l.rotulo}</a></li>)}</ul>
+          <ul className="mt-3 grid gap-1.5">{NAV.map((l) => <li key={l.href}><a href={l.href} className="hover:text-white">{l.rotulo}</a></li>)}</ul>
         </nav>
         <div>
           <h2 className="font-titulo text-sm font-bold text-white">Contato</h2>
-          <ul className="mt-3 grid gap-2.5 text-sm">
+          <ul className="mt-3 grid gap-2.5">
             <li><a href={linkWhatsApp(MENSAGENS.atendimento)} target="_blank" rel="noopener" className="flex gap-2 hover:text-white"><IconeWhatsApp className="size-4 shrink-0" />{EMPRESA.whatsappTexto}</a></li>
             <li><a href={`tel:+${EMPRESA.telefone}`} className="flex gap-2 hover:text-white"><Phone className="size-4 shrink-0" aria-hidden="true" />{EMPRESA.telefoneTexto}</a></li>
             <li><a href={EMPRESA.links.mapa} target="_blank" rel="noopener" className="flex gap-2 hover:text-white"><MapPin className="size-4 shrink-0" aria-hidden="true" /><span>{e.rua}<br />{e.bairro} – {e.cidade}/{e.uf}</span></a></li>
@@ -39,7 +39,7 @@ export function Rodape() {
           </div>
         </div>
       </div>
-      <div className="mx-auto mt-12 flex max-w-7xl flex-col gap-3 border-t border-white/8 pt-6 text-xs md:flex-row md:justify-between">
+      <div className="mx-auto mt-10 flex max-w-6xl flex-col gap-3 border-t border-white/8 pt-6 text-xs md:flex-row md:justify-between">
         <p>© {new Date().getFullYear()} Baterias Batel. Todos os direitos reservados.</p>
         <button type="button" onClick={() => dlg.current?.showModal()} className="text-left hover:text-white hover:underline underline-offset-4">Política de Privacidade</button>
       </div>
@@ -47,14 +47,14 @@ export function Rodape() {
       <dialog ref={dlg} aria-labelledby="priv-titulo" onClick={(ev) => ev.target === dlg.current && dlg.current?.close()}
               className="m-auto max-h-[85dvh] w-[min(640px,calc(100vw-32px))] rounded-2xl p-0 text-preto backdrop:bg-black/75">
         <div className="p-7 md:p-9">
-          <h2 id="priv-titulo" className="titulo text-2xl">Política de <span className="text-vermelho">privacidade</span></h2>
+          <h2 id="priv-titulo" className="titulo text-xl">Política de privacidade</h2>
           <div className="mt-5 grid gap-4 leading-relaxed text-grafite/80">
             <p>Este site não tem cadastro nem formulário e não guarda seus dados pessoais.</p>
             <p>Ao tocar em um botão de WhatsApp, você é levado ao aplicativo do WhatsApp com uma mensagem pronta. A conversa segue as regras de privacidade do próprio WhatsApp e só é enviada se você tocar em enviar.</p>
             <p>O mapa da seção de localização é fornecido pelo Google Maps, que pode usar cookies conforme a política do Google.</p>
             <p>Dúvidas sobre seus dados: {EMPRESA.email}.</p>
           </div>
-          <button type="button" onClick={() => dlg.current?.close()} className="mt-7 min-h-12 rounded-full bg-vermelho px-7 font-semibold text-white hover:bg-vermelho-2">Fechar</button>
+          <button type="button" onClick={() => dlg.current?.close()} className="mt-7 min-h-11 rounded-md bg-vermelho px-6 text-sm font-semibold text-white hover:bg-vermelho-2">Fechar</button>
         </div>
       </dialog>
     </footer>

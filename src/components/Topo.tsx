@@ -3,43 +3,39 @@ import { MENSAGENS } from "../config/empresa";
 import { BotaoLink, BotaoWhats } from "./Botao";
 
 const INDICADORES = [
-  { Icone: ShieldCheck, texto: ["Qualidade", "e Confiança"] },
-  { Icone: Headset, texto: ["Atendimento", "Especializado"] },
-  { Icone: Zap, texto: ["Agilidade no", "Atendimento"] },
+  { Icone: ShieldCheck, texto: "Qualidade e confiança" },
+  { Icone: Headset, texto: "Atendimento especializado" },
+  { Icone: Zap, texto: "Agilidade no atendimento" },
 ];
 
 export function Topo() {
   return (
     <section id="inicio" aria-labelledby="topo-titulo" className="relative isolate overflow-hidden bg-preto-2 text-white">
-      {/* brilho vermelho atrás do carro */}
-      <div className="absolute top-[18%] right-[-10%] -z-10 size-[42rem] rounded-full bg-vermelho/35 blur-[120px] md:right-[5%]" aria-hidden="true" />
-      {/* foto do carro, se dissolvendo no preto */}
-      <div className="entra-carro absolute inset-y-0 right-0 -z-10 w-full md:w-[62%] [mask-image:linear-gradient(to_right,transparent,black_30%)] max-md:[mask-image:linear-gradient(to_bottom,black_40%,transparent_95%)]">
+      {/* foto do carro, dissolvendo no preto à esquerda */}
+      <div className="entra-carro absolute inset-y-0 right-0 -z-10 w-full md:w-[58%] [mask-image:linear-gradient(to_right,transparent,black_35%)] max-md:[mask-image:linear-gradient(to_bottom,black_30%,transparent_90%)]">
         <img src="/img/fotos/heroi.webp" alt="Sedã preto com faróis acesos em estúdio escuro" width={1200} height={1200} fetchPriority="high"
-             className="size-full object-cover object-[60%_60%] opacity-90 max-md:opacity-45" />
+             className="size-full object-cover object-[60%_62%] max-md:opacity-35" />
       </div>
-      {/* faixas diagonais do logotipo */}
-      <div className="faixas absolute right-0 bottom-0 -z-10 hidden h-40 w-[48%] opacity-70 md:block" aria-hidden="true" />
+      <div className="absolute right-[12%] bottom-0 -z-10 h-1/2 w-1/3 rounded-full bg-vermelho/15 blur-[90px] max-md:hidden" aria-hidden="true" />
 
-      <div className="mx-auto max-w-7xl px-5 pt-36 pb-16 md:px-8 md:pt-44 md:pb-20 lg:min-h-[94vh] lg:pt-48">
-        <div className="max-w-2xl">
-          <p className="entra inline-flex rounded-full bg-vermelho px-3.5 py-1 text-xs font-bold tracking-wide uppercase">Baterias automotivas</p>
-          <h1 id="topo-titulo" className="titulo entra mt-5 text-[clamp(2.6rem,1.2rem+5.2vw,5.2rem)] [text-shadow:0_4px_30px_rgb(0_0_0/.5)]">
-            Seu carro merece uma energia de <span className="text-vermelho">confiança.</span>
+      <div className="mx-auto max-w-6xl px-5 pt-28 pb-12 md:px-8 md:pt-36 md:pb-16">
+        <div className="max-w-xl">
+          <p className="entra rotulo">Baterias automotivas em Vila Perus, São Paulo</p>
+          <h1 id="topo-titulo" className="titulo entra mt-3 text-[clamp(2.1rem,1.3rem+2.6vw,3.6rem)] font-extrabold">
+            Seu carro merece uma energia de confiança.
           </h1>
-          <p className="entra-2 mt-6 max-w-lg text-lg leading-relaxed text-white/80 md:text-xl">
-            Na Baterias Batel, você encontra soluções em baterias automotivas com atendimento de qualidade e condições para facilitar sua compra.
+          <p className="entra-2 mt-5 max-w-md text-base leading-relaxed text-white/70 md:text-[17px]">
+            Baterias para carro, moto, utilitário e veículos pesados, com atendimento de qualidade e condições para facilitar sua compra.
           </p>
-          <div className="entra-3 mt-9 flex flex-col gap-3 sm:flex-row">
+          <div className="entra-2 mt-7 flex flex-wrap items-center gap-x-4 gap-y-3">
             <BotaoWhats mensagem={MENSAGENS.principal}>Falar com a Batel</BotaoWhats>
-            <BotaoLink href="#produtos" seta>Conhecer Produtos</BotaoLink>
+            <BotaoLink href="#produtos" variante="texto-claro" seta>Conhecer produtos</BotaoLink>
           </div>
         </div>
-        <ul className="entra-3 mt-14 flex flex-wrap gap-x-10 gap-y-5 md:mt-20">
+        <ul className="entra-2 mt-12 flex flex-wrap gap-x-8 gap-y-3 border-t border-white/10 pt-6 md:mt-16">
           {INDICADORES.map(({ Icone, texto }) => (
-            <li key={texto[0]} className="flex items-center gap-3">
-              <Icone className="size-9 shrink-0 text-white" strokeWidth={1.6} aria-hidden="true" />
-              <span className="text-sm leading-tight font-semibold text-white/90">{texto[0]}<br />{texto[1]}</span>
+            <li key={texto} className="flex items-center gap-2.5 text-[13px] font-medium text-white/75">
+              <Icone className="size-4.5 shrink-0 text-vermelho" strokeWidth={1.8} aria-hidden="true" />{texto}
             </li>
           ))}
         </ul>

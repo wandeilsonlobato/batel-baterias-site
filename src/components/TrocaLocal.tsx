@@ -3,52 +3,57 @@ import { EMPRESA, MENSAGENS } from "../config/empresa";
 import { linkWhatsApp } from "../lib/whatsapp";
 import { BotaoLink, BotaoWhats } from "./Botao";
 import { IconeWhatsApp } from "./Icones";
-import { Revelar } from "./Revelar";
+import { TituloSecao } from "./Revelar";
 
-/** "Precisa trocar a bateria?" (escuro) ao lado de "Estamos em Vila Perus" (claro), como na referência. */
+/** Faixa curta de conversão + contato e localização. */
 export function TrocaLocal() {
   const e = EMPRESA.endereco;
+  const item = "flex gap-3 py-3";
+  const icone = "mt-0.5 size-4 shrink-0 text-vermelho";
   return (
-    <section id="contato" aria-label="Fale com a Batel e visite a loja" className="grid lg:grid-cols-[1.15fr_1fr]">
+    <section id="contato" aria-labelledby="contato-titulo">
       {/* Conversão */}
-      <div className="relative isolate overflow-hidden bg-preto px-5 py-20 text-white md:px-12 md:py-24">
-        <img src="/img/fotos/topo.webp" alt="" loading="lazy" decoding="async"
-             className="absolute inset-0 -z-20 size-full object-cover opacity-55" />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-preto/30 via-preto/85 to-preto" aria-hidden="true" />
-        <div className="absolute top-0 right-0 -z-10 h-full w-28 skew-x-[-14deg] translate-x-14 bg-vermelho max-lg:hidden" aria-hidden="true" />
-        <Revelar className="ml-auto max-w-md lg:mr-16">
-          <h2 className="titulo text-[clamp(2rem,1.2rem+2.6vw,3rem)]">Precisa trocar<br />a bateria?</h2>
-          <p className="mt-4 text-lg text-white/80">Fale diretamente com a Baterias Batel e encontre a solução ideal para seu veículo.</p>
-          <BotaoWhats mensagem={MENSAGENS.atendimento} className="mt-8 min-h-13! rounded-full! px-7! text-base!">Chamar no WhatsApp</BotaoWhats>
-        </Revelar>
+      <div className="relative isolate overflow-hidden bg-preto-2 px-5 py-10 text-white md:px-8">
+        <img src="/img/fotos/topo.webp" alt="" loading="lazy" decoding="async" className="absolute inset-0 -z-20 size-full object-cover opacity-30" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-preto-2 via-preto-2/85 to-preto-2/40" aria-hidden="true" />
+        <div className="mx-auto flex max-w-6xl flex-col gap-5 md:flex-row md:items-center md:justify-between">
+          <div>
+            <p className="titulo text-2xl">Precisa trocar a bateria?</p>
+            <p className="mt-1.5 text-[15px] text-white/70">Fale direto com a Baterias Batel e encontre a solução ideal para seu veículo.</p>
+          </div>
+          <BotaoWhats mensagem={MENSAGENS.atendimento} className="self-start md:self-auto">Chamar no WhatsApp</BotaoWhats>
+        </div>
       </div>
 
-      {/* Localização */}
-      <div className="bg-gelo px-5 py-20 md:px-12 md:py-24">
-        <Revelar className="max-w-xl">
-          <h2 className="titulo text-[clamp(1.6rem,1rem+2vw,2.4rem)]">Estamos em <span className="text-vermelho">Vila Perus.</span><br />Venha nos conhecer!</h2>
-          <div className="mt-8 grid gap-6 sm:grid-cols-[1fr_200px]">
-            <ul className="grid content-start gap-4 text-grafite">
-              <li className="flex gap-3"><MapPin className="mt-0.5 size-5 shrink-0 text-vermelho" aria-hidden="true" />
-                <address className="not-italic">{e.rua}<br />{e.bairro} – {e.cidade}/{e.uf}<br />CEP {e.cep}</address></li>
-              <li className="flex gap-3"><IconeWhatsApp className="mt-0.5 size-5 shrink-0 text-vermelho" />
-                <a href={linkWhatsApp(MENSAGENS.atendimento)} target="_blank" rel="noopener" className="font-semibold hover:text-vermelho">{EMPRESA.whatsappTexto}</a></li>
-              <li className="flex gap-3"><Phone className="mt-0.5 size-5 shrink-0 text-vermelho" aria-hidden="true" />
-                <a href={`tel:+${EMPRESA.telefone}`} className="font-semibold hover:text-vermelho">{EMPRESA.telefoneTexto}</a></li>
+      {/* Localização e contato */}
+      <div className="bg-gelo px-5 py-14 md:px-8 md:py-18">
+        <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[1fr_1.15fr] lg:gap-14">
+          <div>
+            <TituloSecao id="contato-titulo" titulo="Estamos em Vila Perus. Venha nos conhecer" />
+            <ul className="mt-6 divide-y divide-black/8 border-y border-black/8 text-[15px] text-grafite">
+              <li className={item}><MapPin className={icone} aria-hidden="true" />
+                <address className="not-italic">{e.rua}, {e.bairro}<br />{e.cidade}/{e.uf}, CEP {e.cep}</address></li>
+              <li className={item}><IconeWhatsApp className={icone} />
+                <a href={linkWhatsApp(MENSAGENS.atendimento)} target="_blank" rel="noopener" className="font-semibold text-preto hover:text-vermelho">{EMPRESA.whatsappTexto}<span className="ml-2 text-xs font-normal text-prata">WhatsApp</span></a></li>
+              <li className={item}><Phone className={icone} aria-hidden="true" />
+                <a href={`tel:+${EMPRESA.telefone}`} className="hover:text-vermelho">{EMPRESA.telefoneTexto}<span className="ml-2 text-xs text-prata">Telefone</span></a></li>
               {EMPRESA.horario.length > 0 && (
-                <li className="flex gap-3"><Clock className="mt-0.5 size-5 shrink-0 text-vermelho" aria-hidden="true" />
+                <li className={item}><Clock className={icone} aria-hidden="true" />
                   <span>{EMPRESA.horario.map((h) => <span key={h.dias} className="block">{h.dias}: {h.horas}</span>)}</span></li>
               )}
             </ul>
-            <div className="overflow-hidden rounded-xl bg-white shadow-md">
-              <iframe title="Mapa da Baterias Batel na Rua Mogeiro, 407, Vila Perus" src={EMPRESA.links.mapaEmbed}
-                      loading="lazy" referrerPolicy="no-referrer-when-downgrade" className="h-56 w-full border-0 sm:h-full sm:min-h-52" />
+            <div className="mt-6 flex flex-wrap gap-3">
+              <BotaoWhats mensagem={MENSAGENS.atendimento}>Chamar no WhatsApp</BotaoWhats>
+              <BotaoLink href={EMPRESA.links.mapa} externo variante="contorno-escuro">
+                <Navigation className="size-4" aria-hidden="true" />Como chegar
+              </BotaoLink>
             </div>
           </div>
-          <BotaoLink href={EMPRESA.links.mapa} externo variante="vermelho" className="mt-8 rounded-full!">
-            <Navigation className="size-4" aria-hidden="true" />Como chegar
-          </BotaoLink>
-        </Revelar>
+          <div className="overflow-hidden rounded-lg border border-black/8 bg-white">
+            <iframe title="Mapa da Baterias Batel na Rua Mogeiro, 407, Vila Perus" src={EMPRESA.links.mapaEmbed}
+                    loading="lazy" referrerPolicy="no-referrer-when-downgrade" className="h-64 w-full border-0 lg:h-full lg:min-h-80" />
+          </div>
+        </div>
       </div>
     </section>
   );

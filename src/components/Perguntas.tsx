@@ -1,22 +1,22 @@
 import { useId, useState } from "react";
 import { Plus } from "lucide-react";
 import { FAQ } from "../data/conteudo";
-import { Revelar } from "./Revelar";
+import { TituloSecao } from "./Revelar";
 
 function Item({ p, r }: { p: string; r: string }) {
   const [aberto, setAberto] = useState(false);
   const id = useId();
   return (
-    <li className={`rounded-xl border transition-colors duration-300 ${aberto ? "border-vermelho/60 bg-white/[.04]" : "border-white/10 hover:border-white/25"}`}>
+    <li className="border-b border-white/10">
       <h3>
         <button type="button" onClick={() => setAberto((v) => !v)} aria-expanded={aberto} aria-controls={id}
-                className="flex w-full items-center justify-between gap-6 px-5 py-4 text-left font-medium text-white md:text-lg">
+                className="flex w-full items-center justify-between gap-6 py-4 text-left text-[15px] font-medium text-white hover:text-white/80">
           {p}
-          <Plus className={`size-5 shrink-0 transition-transform duration-300 ${aberto ? "rotate-45 text-vermelho" : "text-white/70"}`} aria-hidden="true" />
+          <Plus className={`size-4 shrink-0 transition-transform duration-200 ${aberto ? "rotate-45 text-vermelho" : "text-white/50"}`} aria-hidden="true" />
         </button>
       </h3>
-      <div id={id} role="region" className={`grid transition-[grid-template-rows] duration-300 ease-out ${aberto ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
-        <div className="overflow-hidden" inert={!aberto}><p className="px-5 pb-5 leading-relaxed text-white/70">{r}</p></div>
+      <div id={id} role="region" className={`grid transition-[grid-template-rows] duration-200 ease-out ${aberto ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
+        <div className="overflow-hidden" inert={!aberto}><p className="max-w-2xl pb-4 text-sm leading-relaxed text-white/65">{r}</p></div>
       </div>
     </li>
   );
@@ -24,11 +24,11 @@ function Item({ p, r }: { p: string; r: string }) {
 
 export function Perguntas() {
   return (
-    <section aria-labelledby="faq-titulo" className="bg-preto px-5 py-20 md:px-8 md:py-24">
-      <Revelar className="mx-auto max-w-5xl rounded-3xl border border-white/8 bg-gradient-to-b from-grafite-2 to-preto p-6 md:p-10">
-        <h2 id="faq-titulo" className="titulo text-2xl text-white md:text-3xl">Perguntas frequentes</h2>
-        <ul className="mt-6 grid gap-3">{FAQ.map((f) => <Item key={f.p} {...f} />)}</ul>
-      </Revelar>
+    <section aria-labelledby="faq-titulo" className="bg-preto px-5 py-14 md:px-8 md:py-18">
+      <div className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-[1fr_2fr] lg:gap-16">
+        <TituloSecao id="faq-titulo" titulo="Perguntas frequentes" claro texto="Não encontrou sua dúvida? Chame no WhatsApp." />
+        <ul className="border-t border-white/10">{FAQ.map((f) => <Item key={f.p} {...f} />)}</ul>
+      </div>
     </section>
   );
 }

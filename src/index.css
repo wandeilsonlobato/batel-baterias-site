@@ -5,42 +5,37 @@
   --color-vermelho: #C71920;
   --color-vermelho-2: #A3131A;
   --color-preto: #171515;
-  --color-preto-2: #0F0E0E;
+  --color-preto-2: #100F0F;
   --color-grafite: #333333;
   --color-grafite-2: #222020;
   --color-prata: #858585;
   --color-gelo: #F0F1F4;
   --font-sans: "Inter", system-ui, sans-serif;
-  --font-titulo: "Montserrat", "Arial Black", sans-serif;
+  --font-titulo: "Montserrat", "Arial", sans-serif;
   --ease-batel: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 @layer base {
-  html { scroll-behavior: smooth; scroll-padding-top: 76px; }
-  body { @apply bg-preto text-preto antialiased; font-family: var(--font-sans); }
-  :focus-visible { outline: 3px solid var(--color-vermelho); outline-offset: 3px; }
+  html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+  body { @apply bg-preto text-preto antialiased; font-family: var(--font-sans); font-size: 16px; }
+  :focus-visible { outline: 2px solid var(--color-vermelho); outline-offset: 3px; }
 }
 
 @layer components {
-  /* Títulos em Montserrat itálico pesado, como na referência */
-  .titulo { font-family: var(--font-titulo); font-weight: 900; font-style: italic; text-transform: uppercase; letter-spacing: -0.01em; line-height: 1.02; }
-  /* Traço vermelho acima dos títulos */
-  .traco::before { content: ""; display: block; width: 44px; height: 4px; border-radius: 2px; background: var(--color-vermelho); margin-bottom: 18px; }
-  /* Faixas diagonais inspiradas no logotipo (vermelho + prata) */
-  .faixas { background-image:
-      linear-gradient(115deg, transparent 0 46%, rgb(199 25 32 / .9) 46% 52%, transparent 52% 56%, rgb(133 133 133 / .35) 56% 60%, transparent 60%); }
+  /* Títulos: Montserrat firme, sem itálico nem caixa alta */
+  .titulo { font-family: var(--font-titulo); font-weight: 700; letter-spacing: -0.02em; line-height: 1.12; text-wrap: balance; }
+  /* Pequeno traço vermelho acima dos títulos de seção */
+  .traco::before { content: ""; display: block; width: 28px; height: 3px; border-radius: 2px; background: var(--color-vermelho); margin-bottom: 14px; }
+  /* Rótulo curto acima do título */
+  .rotulo { font-size: 13px; font-weight: 600; color: var(--color-vermelho); }
 }
 
+/* Movimento só na entrada do topo */
 @media (prefers-reduced-motion: no-preference) {
-  .revelar { opacity: 0; transform: translateY(22px); transition: opacity .7s var(--ease-batel), transform .7s var(--ease-batel); }
-  .revelar.visivel { opacity: 1; transform: none; }
-  .entra { animation: entra .9s var(--ease-batel) both; }
-  .entra-2 { animation: entra .9s .15s var(--ease-batel) both; }
-  .entra-3 { animation: entra .9s .3s var(--ease-batel) both; }
-  .entra-carro { animation: carro 1.2s .1s var(--ease-batel) both; }
-  @keyframes entra { from { opacity: 0; transform: translateY(24px); } }
-  @keyframes carro { from { opacity: 0; transform: translateX(60px) scale(1.04); } }
-  .pulso-zap::before { content: ""; position: absolute; inset: 0; border-radius: 9999px; background: #25D366; animation: pulso 2.4s ease-out infinite; z-index: -1; }
-  @keyframes pulso { from { transform: scale(1); opacity: .5; } to { transform: scale(1.6); opacity: 0; } }
+  .entra { animation: entra .7s var(--ease-batel) both; }
+  .entra-2 { animation: entra .7s .1s var(--ease-batel) both; }
+  .entra-carro { animation: carro 1s var(--ease-batel) both; }
+  @keyframes entra { from { opacity: 0; transform: translateY(12px); } }
+  @keyframes carro { from { opacity: 0; transform: translateX(24px); } }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
