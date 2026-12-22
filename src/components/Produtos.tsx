@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { ChevronDown, Search } from "lucide-react";
 import { MENSAGENS } from "../config/empresa";
-import { CATEGORIAS, doCategoria, nomeProduto, type CategoriaId, type Produto } from "../data/produtos";
+import { CATEGORIAS, doCategoria, fotoDoModelo, nomeProduto, type CategoriaId, type Produto } from "../data/produtos";
 import { BotaoWhats } from "./Botao";
 import { Revelar, TituloSecao } from "./Revelar";
 
@@ -44,11 +44,13 @@ function CartaoCategoria({ id, ativo, aoVer }: { id: CategoriaId; ativo: boolean
 
 function CartaoProduto({ p }: { p: Produto }) {
   const nome = nomeProduto(p);
+  const exata = fotoDoModelo(p);
   return (
     <li className="grid grid-cols-[96px_1fr] gap-x-3 rounded-lg border border-black/8 bg-white p-3 transition-colors hover:border-black/20 sm:flex sm:flex-col sm:p-3.5">
       <div className="relative grid aspect-square place-items-center self-start overflow-hidden rounded-md bg-gelo p-2 sm:aspect-[4/3] sm:p-4">
-        <img src={`/${p.foto}`} alt={`Bateria ${nome}`} loading="lazy" decoding="async" width={480} height={384}
+        <img src={`/${p.foto}`} alt={exata ? `Bateria ${nome}` : `Foto ilustrativa de bateria da linha ${p.marca}`} loading="lazy" decoding="async" width={480} height={384}
              className="max-h-full w-auto object-contain mix-blend-multiply" />
+        {!exata && <span className="absolute right-1.5 bottom-1 text-[10px] text-prata" aria-hidden="true">Foto da linha</span>}
         {p.tecnologia !== "Comum" && <span className="absolute top-1.5 left-1.5 rounded bg-preto px-1.5 py-0.5 text-[11px] font-semibold text-white">{p.tecnologia}</span>}
       </div>
       <div className="flex min-w-0 flex-col">
@@ -149,7 +151,7 @@ export function Produtos() {
             </>
           )}
           <p className="mt-8 text-xs text-grafite/60">
-            Dados técnicos da tabela de produtos da Batel. Fotos ilustrativas. Também temos baterias estacionárias e para nobreak: consulte no WhatsApp.
+            Dados técnicos da tabela de produtos da Batel. Onde aparece “Foto da linha”, a imagem mostra a linha da marca, não o modelo exato. Também temos baterias estacionárias e para nobreak: consulte no WhatsApp.
           </p>
         </div>
       </div>

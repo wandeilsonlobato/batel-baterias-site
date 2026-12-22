@@ -39,3 +39,13 @@ export const doCategoria = (id: CategoriaId) => {
 };
 
 export const nomeProduto = (p: Produto) => `${p.marca} ${p.modelo}`;
+
+/**
+ * Modelos cuja foto é do próprio modelo (pelo nome do arquivo de origem no site antigo).
+ * Os demais usam uma foto da linha/marca e o card avisa isso.
+ */
+const FOTO_DO_MODELO = new Set([
+  "heliar-hgr60dd", "heliar-hg45bd", "heliar-hf48bd", "heliar-htz6l", "heliar-htz7l",
+  "heliar-rt100le", "heliar-hg95md", "strada-st60dd", "strada-150",
+]);
+export const fotoDoModelo = (p: Produto) => FOTO_DO_MODELO.has(p.id);
