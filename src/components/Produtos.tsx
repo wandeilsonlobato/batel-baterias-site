@@ -1,174 +1,164 @@
-import { useMemo, useState } from "react";
-import { BatteryFull, ChevronDown, Search } from "lucide-react";
+import { useMemo, useState, type FormEvent } from "react";
+import { BatteryFull, Check, ChevronDown } from "lucide-react";
 import { MENSAGENS } from "../config/empresa";
-import { CATEGORIAS, doCategoria, fotoDoModelo, nomeProduto, type CategoriaId, type Produto } from "../data/produtos";
+import { CATEGORIAS, linhasDe, MARCAS, nomeProduto, type CategoriaId, type Linha, type Marca } from "../data/produtos";
+import { linkWhatsApp } from "../lib/whatsapp";
 import { BotaoWhats } from "./Botao";
-import { Revelar, TituloSecao } from "./Revelar";
+import { IconeWhatsApp } from "./Icones";
+import { TituloSecao } from "./Revelar";
 
-const POR_PAGINA = 8;
-const IDS: CategoriaId[] = ["carro", "moto", "utilitario", "pesado"];
-/** Sem acento e em minúsculas, para a busca achar "america" em "América". */
-const normal = (t: string) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-/** Filtro inicial vindo da URL (?categoria=carro&busca=moura), usado pelos redirecionamentos das páginas antigas. */
+const VEICULO: Record<CategoriaId, { nome: string; na: string; foto: string; exemplo: string }> = {
+  carro: { nome: "Carro", na: "carro", foto: "/img/fotos/card-carro.webp", exemplo: "Ex.: Onix 1.0" },
+  moto: { nome: "Moto", na: "moto", foto: "/img/fotos/card-moto.webp", exemplo: "Ex.: CG 160" },
+  utilitario: { nome: "Van ou utilitário", na: "van ou utilitário", foto: "/img/fotos/card-van.webp", exemplo: "Ex.: Sprinter 415" },
+  pesado: { nome: "Caminhão ou ônibus", na: "caminhão ou ônibus", foto: "/img/fotos/card-caminhao.webp", exemplo: "Ex.: Volvo FH 460" },
+};
+
+/**
+ * Filtro inicial vindo da URL (?categoria=carro&busca=moura), usado pelos redirecionamentos
+ * das páginas antigas (vercel.json). Marca fora do catálogo atual mostra todas.
+ */
 const daUrl = () => {
-  const q = new URLSearchParams(typeof window === "undefined" ? "" : window.location.search);
-  const c = q.get("categoria") as CategoriaId | null;
-  return { cat: c && IDS.includes(c) ? c : ("carro" as CategoriaId), busca: q.get("busca") ?? "" };
+  const q = new URLSearchParams(window.location.search);
+  const c = q.get("categoria");
+  const b = (q.get("busca") ?? "").toLowerCase();
+  return {
+    tipo: CATEGORIAS.find((x) => x.id === c)?.id ?? ("carro" as CategoriaId),
+    marca: MARCAS.find((m) => b.startsWith(m.toLowerCase())) ?? ("" as const),
+  };
 };
-const FOTO: Record<CategoriaId, string> = {
-  carro: "/img/fotos/card-carro.webp", moto: "/img/fotos/card-moto.webp",
-  utilitario: "/img/fotos/card-van.webp", pesado: "/img/fotos/card-caminhao.webp",
+
+const faixaAh = (l: Linha) => {
+  const min = l.modelos[0].ah, max = l.modelos[l.modelos.length - 1].ah;
+  return min === max ? `${min} Ah` : `${min} a ${max} Ah`;
 };
-const NOME: Record<CategoriaId, string> = { carro: "Automotivas", moto: "Motocicletas", utilitario: "Utilitários", pesado: "Veículos Pesados" };
+const USO: Record<Linha["tecnologia"], string> = {
+  Comum: "Linha convencional",
+  EFB: "EFB, para start-stop",
+  AGM: "AGM, para start-stop",
+};
 
-function CartaoCategoria({ id, ativo, aoVer }: { id: CategoriaId; ativo: boolean; aoVer: () => void }) {
-  const c = CATEGORIAS.find((x) => x.id === id)!;
-  const total = doCategoria(id).length;
+function CartaoLinha({ l, tipo }: { l: Linha; tipo: CategoriaId }) {
   return (
-    <article className={`group flex h-full flex-col overflow-hidden rounded-lg border bg-white transition-colors ${ativo ? "border-vermelho" : "border-black/8 hover:border-black/20"}`}>
-      <button type="button" onClick={aoVer} aria-pressed={ativo} className="block text-left" aria-label={`Ver modelos para ${NOME[id].toLowerCase()}`}>
-        <div className="aspect-[16/10] overflow-hidden bg-grafite">
-          <img src={FOTO[id]} alt="" loading="lazy" decoding="async" width={800} height={600}
-               className="size-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
+    <li className="flex flex-col rounded-lg border border-black/8 bg-white p-3.5">
+      <div className="grid grid-cols-[104px_1fr] items-center gap-x-4 sm:block">
+        <div className="grid aspect-square place-items-center overflow-hidden rounded-md bg-gelo sm:aspect-[4/3]">
+          {l.foto
+            ? <img src={`/${l.foto}`} alt={`Bateria da linha ${l.nome}`} loading="lazy" decoding="async" width={480} height={360} className="size-full object-contain" />
+            : <BatteryFull className="size-7 text-prata" strokeWidth={1.4} aria-hidden="true" />}
         </div>
-      </button>
-      <div className="flex flex-1 flex-col p-3 sm:p-4">
-        <div className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-2">
-          <h3 className="font-titulo text-[15px] font-semibold sm:text-[17px]">{NOME[id]}</h3>
-          <span className="text-xs text-prata">{total} modelos</span>
-        </div>
-        <p className="mt-1.5 flex-1 text-[13px] leading-relaxed text-grafite/75 max-sm:hidden">{c.texto}</p>
-        <div className="mt-auto flex flex-col-reverse items-stretch gap-1 pt-3 sm:flex-row sm:items-center sm:justify-between sm:gap-2 sm:pt-4">
-          <button type="button" onClick={aoVer} aria-pressed={ativo}
-                  className="inline-flex min-h-9 items-center justify-center gap-1 whitespace-nowrap text-[13px] font-semibold text-preto hover:text-vermelho">
-            {ativo ? "Exibindo" : "Ver modelos"}<ChevronDown className="size-3.5" aria-hidden="true" />
-          </button>
-          <BotaoWhats mensagem={MENSAGENS.categoria(c.titulo)} className="min-h-9! px-3! text-[13px]!"
-                      rotulo={`Solicitar orçamento de ${c.titulo.toLowerCase()} no WhatsApp`}>Orçamento</BotaoWhats>
+        <div className="sm:mt-3">
+          <h4 className="font-titulo text-lg leading-tight font-bold">{l.nome}</h4>
+          <p className="mt-1 text-[13px] text-grafite/75">{USO[l.tecnologia]}</p>
+          <p className="text-[13px] text-grafite/75">{faixaAh(l)}</p>
         </div>
       </div>
-    </article>
-  );
-}
-
-function CartaoProduto({ p }: { p: Produto }) {
-  const nome = nomeProduto(p);
-  const exata = fotoDoModelo(p);
-  return (
-    <li className="grid grid-cols-[96px_1fr] gap-x-3 rounded-lg border border-black/8 bg-white p-3 transition-colors hover:border-black/20 sm:flex sm:flex-col sm:p-3.5">
-      <div className="relative grid aspect-square w-full place-items-center self-start overflow-hidden rounded-md bg-gelo sm:aspect-[4/3] sm:self-stretch">
-        {p.foto ? (
-          <img src={`/${p.foto}`} alt={exata ? `Bateria ${nome}` : `Foto ilustrativa de bateria da linha ${p.marca}`}
-               loading="lazy" decoding="async" width={480} height={360} className="size-full object-contain" />
-        ) : (
-          <div className="grid justify-items-center gap-1 px-2 text-center text-prata">
-            <BatteryFull className="size-7" strokeWidth={1.4} aria-hidden="true" />
-            <span className="font-titulo text-[13px] font-semibold text-grafite/70">{p.marca}</span>
-            <span className="text-[10px]">Foto indisponível</span>
-          </div>
-        )}
-        {p.foto && !exata && <span className="absolute right-1.5 bottom-1 text-[10px] text-prata" aria-hidden="true">Foto da linha</span>}
-        {p.tecnologia !== "Comum" && <span className="absolute top-1.5 left-1.5 rounded bg-preto px-1.5 py-0.5 text-[11px] font-semibold text-white">{p.tecnologia}</span>}
-      </div>
-      <div className="flex min-w-0 flex-col">
-      <p className="text-xs font-medium text-prata sm:mt-3">{p.marca}</p>
-      <h3 className="font-titulo text-lg font-bold leading-tight">{p.modelo}</h3>
-      <dl className="mt-2 grid grid-cols-3 gap-2 border-t border-black/6 pt-2 text-[13px] sm:mt-3 sm:pt-3">
-        <div><dt className="text-[11px] text-prata">Amperagem</dt><dd className="font-semibold tabular-nums">{p.ah} Ah</dd></div>
-        <div><dt className="text-[11px] text-prata">Partida</dt><dd className="font-semibold tabular-nums">{p.cca ? `${p.cca} CCA` : "—"}</dd></div>
-        <div><dt className="text-[11px] text-prata">Garantia</dt><dd className="font-semibold tabular-nums">{p.garantia} meses</dd></div>
-      </dl>
-      <p className="mt-2 text-[11px] text-prata">Medidas {p.medidas} cm</p>
-      <BotaoWhats mensagem={MENSAGENS.produto(nome)} variante="contorno-escuro" className="mt-3 min-h-9! text-[13px]! hover:border-vermelho! hover:bg-vermelho! hover:text-white!"
-                  rotulo={`Consultar preço da bateria ${nome} no WhatsApp`}>
-        Consultar preço
-      </BotaoWhats>
-      </div>
+      <BotaoWhats mensagem={MENSAGENS.linha(l.nome, VEICULO[tipo].na)} variante="contorno-escuro"
+                  className="mt-3.5 min-h-11! px-3! text-[13px]! hover:border-vermelho! hover:bg-vermelho! hover:text-white!"
+                  rotulo={`Consultar bateria ${l.nome} no WhatsApp`}>Consultar no WhatsApp</BotaoWhats>
+      <details className="group mt-1.5">
+        <summary className="flex min-h-11 cursor-pointer list-none items-center justify-center gap-1 text-[13px] font-medium text-grafite hover:text-vermelho [&::-webkit-details-marker]:hidden">
+          Ver {l.modelos.length} modelos
+          <ChevronDown className="size-3.5 transition-transform group-open:rotate-180" aria-hidden="true" />
+        </summary>
+        <ul className="divide-y divide-black/8 border-t border-black/8">
+          {l.modelos.map((p) => (
+            <li key={p.id} className="flex items-center justify-between gap-2 py-2">
+              <div className="min-w-0 text-xs leading-relaxed text-grafite/75">
+                <p className="text-[13px] font-semibold text-preto">{p.modelo}</p>
+                <p className="tabular-nums">{p.ah} Ah{p.cca ? `, ${p.cca} CCA` : ""}{p.garantia ? `, garantia ${p.garantia} meses` : ""}</p>
+                {p.medidas && <p className="tabular-nums">{p.medidas} cm</p>}
+              </div>
+              <a href={linkWhatsApp(MENSAGENS.produto(nomeProduto(p)))} target="_blank" rel="noopener"
+                 aria-label={`Consultar preço da bateria ${nomeProduto(p)} no WhatsApp`}
+                 className="grid size-11 shrink-0 place-items-center rounded-md text-vermelho transition-colors hover:bg-vermelho hover:text-white">
+                <IconeWhatsApp className="size-4.5" />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </details>
     </li>
   );
 }
 
 export function Produtos() {
-  const [cat, setCat] = useState<CategoriaId>(() => daUrl().cat);
-  const [busca, setBusca] = useState(() => daUrl().busca);
-  const [qtd, setQtd] = useState(POR_PAGINA);
+  const [tipo, setTipo] = useState<CategoriaId>(() => daUrl().tipo);
+  const [marca, setMarca] = useState<Marca | "">(() => daUrl().marca);
+  const [modelo, setModelo] = useState("");
+  const [ano, setAno] = useState("");
 
-  const lista = useMemo(() => {
-    const termo = normal(busca.trim());
-    const num = /^\d+$/.test(termo) ? Number(termo) : null;
-    return doCategoria(cat)
-      .filter((p) => !termo || (num !== null ? p.ah === num : normal(`${p.marca} ${p.modelo}`).includes(termo)))
-      .sort((a, b) => a.ah - b.ah);
-  }, [cat, busca]);
+  const linhas = useMemo(() => linhasDe(tipo), [tipo]);
+  const marcas = MARCAS.filter((m) => linhas.some((l) => l.marca === m));
+  const visiveis = marca ? linhas.filter((l) => l.marca === marca) : linhas;
 
-  const escolher = (id: CategoriaId, rolar = false) => {
-    setCat(id); setQtd(POR_PAGINA); setBusca("");
-    if (rolar) requestAnimationFrame(() => document.getElementById("modelos")?.scrollIntoView({ behavior: "smooth", block: "start" }));
+  const escolherTipo = (id: CategoriaId) => {
+    setTipo(id);
+    // a marca escolhida pode não existir para o novo tipo (Zetta é só para carro)
+    if (marca && !linhasDe(id).some((l) => l.marca === marca)) setMarca("");
   };
+  const enviar = (e: FormEvent) => {
+    e.preventDefault();
+    const msg = MENSAGENS.veiculo({ tipo: VEICULO[tipo].nome, modelo: modelo.trim(), ano: ano.trim(), marca });
+    window.open(linkWhatsApp(msg), "_blank", "noopener");
+  };
+
+  const campo = "mt-1.5 min-h-11 w-full rounded-md border border-black/20 bg-white px-3 text-base outline-none placeholder:text-grafite/55 focus:border-preto";
 
   return (
     <section id="produtos" aria-labelledby="produtos-titulo" className="relative bg-gelo px-5 py-14 md:px-8 md:py-18">
       <div className="mx-auto max-w-6xl">
-        <TituloSecao id="produtos-titulo" titulo="Encontre a bateria certa para seu veículo"
-          texto="Oferecemos soluções para diversos tipos de veículos. Preço e disponibilidade você confirma direto no WhatsApp." />
-        <div className="mt-8 grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-4">
-          {CATEGORIAS.map((c) => (
-            <Revelar key={c.id}>
-              <CartaoCategoria id={c.id} ativo={c.id === cat} aoVer={() => escolher(c.id, true)} />
-            </Revelar>
-          ))}
-        </div>
+        <TituloSecao id="produtos-titulo" titulo="Qual é o seu veículo?"
+          texto="Escolha o tipo, escreva o modelo e envie. A equipe da Batel responde no WhatsApp com a bateria certa e o preço." />
+
+        <form onSubmit={enviar} className="mt-8 rounded-lg border border-black/8 bg-white p-4 md:p-6">
+          <fieldset>
+            <legend className="text-sm font-semibold">Tipo de veículo</legend>
+            <div className="mt-2.5 grid grid-cols-2 gap-3 lg:grid-cols-4">
+              {CATEGORIAS.map(({ id }) => (
+                <label key={id} className="group relative cursor-pointer overflow-hidden rounded-md border-2 border-transparent bg-gelo transition-colors has-checked:border-vermelho has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-vermelho">
+                  <input type="radio" name="tipo" value={id} checked={tipo === id} onChange={() => escolherTipo(id)} className="sr-only" />
+                  <img src={VEICULO[id].foto} alt="" loading="lazy" decoding="async" width={800} height={600} className="aspect-[16/9] w-full object-cover" />
+                  <span className="flex min-h-11 items-center justify-between gap-2 px-3 py-2 text-sm leading-tight font-semibold">
+                    {VEICULO[id].nome}
+                    <Check className={`size-4 shrink-0 text-vermelho ${tipo === id ? "" : "invisible"}`} strokeWidth={3} aria-hidden="true" />
+                  </span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+
+          <div className="mt-5 grid grid-cols-[1fr_6.5rem] items-end gap-3 md:grid-cols-[1fr_7rem_12rem_auto]">
+            <label className="text-sm font-semibold">Modelo do veículo
+              <input required value={modelo} onChange={(e) => setModelo(e.target.value)} maxLength={60} autoComplete="off"
+                     placeholder={VEICULO[tipo].exemplo} className={`${campo} font-normal`} />
+            </label>
+            <label className="text-sm font-semibold">Ano
+              <input value={ano} onChange={(e) => setAno(e.target.value.replace(/\D/g, ""))} maxLength={4} inputMode="numeric" autoComplete="off"
+                     placeholder="2018" className={`${campo} font-normal`} />
+            </label>
+            <label className="text-sm font-semibold max-md:col-span-2">Marca da bateria
+              <select value={marca} onChange={(e) => setMarca(e.target.value as Marca | "")} className={`${campo} font-normal`}>
+                <option value="">Sem preferência</option>
+                {marcas.map((m) => <option key={m}>{m}</option>)}
+              </select>
+            </label>
+            <button type="submit" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-vermelho px-5 text-sm font-semibold text-white transition-colors hover:bg-vermelho-2 max-md:col-span-2">
+              <IconeWhatsApp className="size-4 shrink-0" />Enviar no WhatsApp
+            </button>
+          </div>
+        </form>
 
         <div id="modelos" className="mt-12 scroll-mt-4">
-          <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
-            <div>
-              <h3 className="titulo text-xl md:text-2xl">Baterias para <span>{CATEGORIAS.find((c) => c.id === cat)!.titulo.replace("Baterias para ", "")}</span></h3>
-              <p className="mt-1 text-[13px] text-grafite/70" aria-live="polite">{lista.length} {lista.length === 1 ? "modelo" : "modelos"}{busca && " encontrados"}</p>
-            </div>
-            <div className="flex flex-col gap-3 sm:flex-row">
-              <div role="tablist" aria-label="Tipo de veículo" className="flex gap-0.5 overflow-x-auto rounded-md border border-black/8 bg-white p-0.5">
-                {CATEGORIAS.map((c) => (
-                  <button key={c.id} role="tab" aria-selected={c.id === cat} onClick={() => escolher(c.id)}
-                          className="min-h-9 shrink-0 rounded px-3.5 text-[13px] font-medium text-grafite transition-colors hover:bg-gelo aria-selected:bg-preto aria-selected:text-white">
-                    {c.curto}
-                  </button>
-                ))}
-              </div>
-              <label className="relative">
-                <span className="sr-only">Buscar por modelo, marca ou amperagem</span>
-                <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-prata" aria-hidden="true" />
-                <input type="search" value={busca} onChange={(e) => { setBusca(e.target.value); setQtd(POR_PAGINA); }}
-                       placeholder="Modelo ou Ah (ex.: 60)"
-                       className="min-h-10 w-full rounded-md border border-black/10 bg-white pr-3 pl-9 text-sm outline-none focus:border-preto sm:w-56" />
-              </label>
-            </div>
-          </div>
-
-          {lista.length === 0 ? (
-            <div className="mt-6 rounded-lg border border-black/8 bg-white p-6">
-              <p className="text-[15px]"><strong>Nenhum modelo encontrado com essa busca.</strong> Envie o modelo do seu veículo no WhatsApp que a equipe indica a bateria certa.</p>
-              <div className="mt-5 flex flex-wrap gap-3">
-                <button type="button" onClick={() => setBusca("")} className="min-h-11 rounded-md border border-preto/20 px-5 text-sm font-semibold hover:border-preto">Limpar busca</button>
-                <BotaoWhats mensagem={MENSAGENS.produtos}>Consultar no WhatsApp</BotaoWhats>
-              </div>
-            </div>
-          ) : (
-            <>
-              <ul className="mt-6 grid gap-3 sm:grid-cols-2 md:gap-4 lg:grid-cols-4">
-                {lista.slice(0, qtd).map((p) => <CartaoProduto key={p.id} p={p} />)}
-              </ul>
-              {qtd < lista.length && (
-                <div className="mt-8 text-center">
-                  <button type="button" onClick={() => setQtd((q) => q + POR_PAGINA)}
-                          className="min-h-10 rounded-md border border-preto/20 bg-white px-6 text-sm font-semibold transition-colors hover:border-preto">
-                    Ver mais modelos ({lista.length - qtd})
-                  </button>
-                </div>
-              )}
-            </>
-          )}
-          <p className="mt-8 text-xs text-grafite/60">
-            Dados técnicos da tabela de produtos da Batel. Onde aparece “Foto da linha”, a imagem representa a linha do produto, não o modelo exato. Também temos baterias estacionárias e para nobreak: consulte no WhatsApp.
+          <h3 className="titulo text-xl md:text-2xl" aria-live="polite">
+            {marca ? `Baterias ${marca}` : "Baterias"} para {VEICULO[tipo].na}
+          </h3>
+          <ul className="mt-5 grid items-start gap-3 sm:grid-cols-2 md:gap-4 lg:grid-cols-4">
+            {visiveis.map((l) => <CartaoLinha key={`${tipo}-${l.nome}`} l={l} tipo={tipo} />)}
+          </ul>
+          <p className="mt-6 text-[13px] text-grafite/75">
+            Imagens ilustrativas de cada linha. Também trabalhamos com baterias estacionárias e para nobreak.{" "}
+            <a href={linkWhatsApp(MENSAGENS.estacionaria)} target="_blank" rel="noopener" className="font-semibold text-preto underline underline-offset-4 hover:text-vermelho">Consultar no WhatsApp</a>
           </p>
         </div>
       </div>

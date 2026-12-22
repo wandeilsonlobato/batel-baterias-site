@@ -49,7 +49,7 @@ export function Rodape() {
         <div className="p-7 md:p-9">
           <h2 id="priv-titulo" className="titulo text-xl">Política de privacidade</h2>
           <div className="mt-5 grid gap-4 leading-relaxed text-grafite/80">
-            <p>Este site não tem cadastro nem formulário e não guarda seus dados pessoais.</p>
+            <p>Este site não tem cadastro e não guarda seus dados pessoais. Os dados do veículo que você escreve na busca servem só para montar a mensagem do WhatsApp.</p>
             <p>Ao tocar em um botão de WhatsApp, você é levado ao aplicativo do WhatsApp com uma mensagem pronta. A conversa segue as regras de privacidade do próprio WhatsApp e só é enviada se você tocar em enviar.</p>
             <p>O mapa da seção de localização é fornecido pelo Google Maps, que pode usar cookies conforme a política do Google.</p>
             <p>Dúvidas sobre seus dados: {EMPRESA.email}.</p>

@@ -39,8 +39,18 @@ export const MENSAGENS = {
   principal: "Olá! Conheci a Batel Baterias pelo site e gostaria de solicitar um orçamento.",
   produtos: "Olá! Tenho interesse em uma bateria para meu veículo. Gostaria de consultar valores e disponibilidade.",
   atendimento: "Olá! Gostaria de falar com um atendente da Batel Baterias.",
+  estacionaria: "Olá! Procuro uma bateria estacionária ou para nobreak. Gostaria de consultar valores e disponibilidade.",
   produto: (nome: string) =>
     `Olá! Tenho interesse na bateria ${nome}. Gostaria de saber o preço e a disponibilidade.`,
-  categoria: (nome: string) =>
-    `Olá! Procuro ${nome.toLowerCase()}. Gostaria de consultar valores e disponibilidade.`,
+  linha: (nome: string, veiculo: string) =>
+    `Olá! Tenho interesse em uma bateria ${nome} para ${veiculo}. Gostaria de saber o preço e a disponibilidade.`,
+  veiculo: (v: { tipo: string; modelo: string; ano: string; marca: string }) =>
+    [
+      "Olá! Preciso de uma bateria para o meu veículo.",
+      `Tipo: ${v.tipo}`,
+      `Veículo: ${v.modelo}`,
+      v.ano && `Ano: ${v.ano}`,
+      `Marca da bateria: ${v.marca || "sem preferência"}`,
+      "Gostaria de saber o preço e a disponibilidade.",
+    ].filter(Boolean).join("\n"),
 };

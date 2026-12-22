@@ -15,11 +15,11 @@ export const DEPOIMENTOS = [
 
 export const FAQ = [
   { p: "Como faço para solicitar um orçamento?",
-    r: "Toque em qualquer botão de WhatsApp do site. A conversa abre com uma mensagem pronta; é só enviar e dizer o modelo do seu veículo." },
+    r: "Escolha o tipo de veículo, escreva o modelo e o ano e toque em “Enviar no WhatsApp”. A conversa abre com a mensagem pronta; é só enviar." },
   { p: "Como saber qual bateria meu veículo utiliza?",
     r: "Envie no WhatsApp a marca, o modelo e o ano do veículo, ou uma foto da etiqueta da bateria atual. A equipe indica as opções compatíveis." },
   { p: "Quais tipos de baterias estão disponíveis?",
-    r: "Baterias para carros (comuns e start-stop), motos, utilitários e veículos pesados. A disponibilidade de cada modelo é confirmada no atendimento." },
+    r: "Baterias Moura, Heliar e Zetta para carros (comuns e start-stop), e Moura e Heliar para motos, utilitários e veículos pesados. A disponibilidade de cada modelo é confirmada no atendimento." },
   { p: "Quais são as formas de pagamento?",
     r: "As formas de pagamento e o parcelamento são informados no atendimento, pelo WhatsApp ou na loja." },
   { p: "Como chegar à loja?",

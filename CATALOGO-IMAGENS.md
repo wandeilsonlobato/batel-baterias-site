@@ -5,7 +5,7 @@ O catálogo usa **imagens representativas por linha**. Não é preciso ter uma f
 ## Regras
 
 1. **Imagem do modelo primeiro.** Se existe uma imagem oficial do próprio modelo, ela é usada, e o card não mostra aviso.
-2. **Sem imagem do modelo, foto da mesma linha.** O card mostra "Foto da linha", e o texto alternativo diz "Foto ilustrativa de bateria da linha <marca>".
+2. **Sem imagem do modelo, foto da mesma linha.** Os cartões são por linha, com o aviso "Imagens ilustrativas de cada linha" no fim do catálogo.
 3. **Marca sempre certa.** Um produto nunca aparece com a imagem de outra marca.
 4. **Uma imagem por linha.** Uma imagem não é reaproveitada em outra linha (carro × caminhão, Original × Free etc.). Se a linha não tem imagem adequada, o card mostra "Foto indisponível", sem foto.
 5. **Mesmo tratamento em todas.** Quadro 480×360, fundo transparente, produto centralizado e apoiado na mesma base, ocupando no máximo 400×288. O script `ferramentas/padronizar-fotos.py` faz isso.
@@ -16,7 +16,7 @@ O catálogo usa **imagens representativas por linha**. Não é preciso ter uma f
 1. Coloque a imagem original em `fotos-origem/` (PNG, JPG ou WEBP, de preferência com fundo liso).
 2. Adicione a imagem em `LINHAS` no script e rode `py ferramentas/padronizar-fotos.py`.
 3. Aponte o `foto` dos produtos para `img/produtos/<nome>.webp` em `src/data/produtos.json`.
-4. Se a imagem for do próprio modelo, inclua o `id` do produto em `FOTO_DO_MODELO` (`src/data/produtos.ts`).
+4. As marcas exibidas ficam na lista `MARCAS` (`src/data/produtos.ts`). A foto de capa de uma linha com várias imagens fica em `CAPA`, no mesmo arquivo.
 
 ## Situação atual (25 imagens, 108 produtos)
 

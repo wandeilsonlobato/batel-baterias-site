@@ -8,9 +8,10 @@ export type Produto = {
   modelo: string;
   ah: number;
   cca: number | null;
-  garantia: number;
-  medidas: string;
-  peso: number;
+  /** null = a loja ainda não informou; o site omite o campo. */
+  garantia: number | null;
+  medidas: string | null;
+  peso: number | null;
   fabricante: string;
   tecnologia: "Comum" | "EFB" | "AGM";
   preco: number | null;
@@ -18,7 +19,17 @@ export type Produto = {
   foto: string | null;
 };
 
-export const PRODUTOS = lista as Produto[];
+/**
+ * Marcas mostradas no site. A loja costuma rotacionar marcas: para trocar, edite só esta lista.
+ * Os dados das outras marcas continuam guardados em produtos.json.
+ */
+export const MARCAS = ["Moura", "Heliar", "Zetta"] as const;
+export type Marca = (typeof MARCAS)[number];
+
+/** "Moura AGM" e "Moura EFB" são linhas da marca Moura. */
+const marcaDe = (p: Produto) => MARCAS.find((m) => p.marca === m || p.marca.startsWith(`${m} `));
+
+export const PRODUTOS = (lista as Produto[]).filter(marcaDe);
 
 /** As quatro categorias pedidas, mapeadas para as categorias da planilha. */
 export const CATEGORIAS = [
@@ -41,10 +52,23 @@ export const doCategoria = (id: CategoriaId) => {
 
 export const nomeProduto = (p: Produto) => `${p.marca} ${p.modelo}`;
 
-/**
- * Modelos cuja imagem é comprovadamente do próprio modelo: arquivo de origem com o nome
- * do modelo e imagem que não se repete em outros modelos. Os demais usam a foto da linha.
- * Padrão completo em CATALOGO-IMAGENS.md.
- */
-const FOTO_DO_MODELO = new Set(["heliar-hgr60dd", "heliar-hf48bd", "heliar-rt100le", "heliar-hg95md"]);
-export const fotoDoModelo = (p: Produto) => p.foto !== null && FOTO_DO_MODELO.has(p.id);
+export type Linha = { nome: string; marca: Marca; tecnologia: Produto["tecnologia"]; foto: string | null; modelos: Produto[] };
+
+/** Imagem de capa quando a linha tem mais de uma foto (padrão em CATALOGO-IMAGENS.md). */
+const CAPA: Record<string, string> = {
+  "carro:Heliar": "img/produtos/heliar-original.webp",
+  "pesado:Heliar": "img/produtos/heliar-caminhao.webp",
+};
+
+/** Agrupa os modelos de um tipo de veículo por linha (Moura, Moura AGM...), na ordem de MARCAS. */
+export const linhasDe = (id: CategoriaId): Linha[] => {
+  const grupos = new Map<string, Produto[]>();
+  for (const p of doCategoria(id)) grupos.set(p.marca, [...(grupos.get(p.marca) ?? []), p]);
+  return [...grupos]
+    .map(([nome, ps]) => ({
+      nome, marca: marcaDe(ps[0])!, tecnologia: ps[0].tecnologia,
+      foto: CAPA[`${id}:${nome}`] ?? ps[0].foto,
+      modelos: [...ps].sort((a, b) => a.ah - b.ah),
+    }))
+    .sort((a, b) => MARCAS.indexOf(a.marca) - MARCAS.indexOf(b.marca));
+};
