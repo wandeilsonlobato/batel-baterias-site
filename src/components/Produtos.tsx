@@ -1,7 +1,7 @@
 import { useMemo, useState, type FormEvent } from "react";
 import { BatteryFull, Check, ChevronDown } from "lucide-react";
 import { MENSAGENS } from "../config/empresa";
-import { CATEGORIAS, linhasDe, MARCAS, nomeProduto, type CategoriaId, type Linha, type Marca } from "../data/produtos";
+import { CATEGORIAS, linhasDe, MARCAS, nomeProduto, temFotoPropria, type CategoriaId, type Linha, type Marca } from "../data/produtos";
 import { linkWhatsApp } from "../lib/whatsapp";
 import { BotaoWhats } from "./Botao";
 import { IconeWhatsApp } from "./Icones";
@@ -64,7 +64,11 @@ function CartaoLinha({ l, tipo }: { l: Linha; tipo: CategoriaId }) {
         <ul className="divide-y divide-black/8 border-t border-black/8">
           {l.modelos.map((p) => (
             <li key={p.id} className="flex items-center justify-between gap-2 py-2">
-              <div className="min-w-0 text-xs leading-relaxed text-grafite/75">
+              {temFotoPropria(p) && (
+                <img src={`/${p.foto}`} alt={`Bateria ${nomeProduto(p)}`} loading="lazy" decoding="async" width={480} height={360}
+                     className="w-16 shrink-0 rounded bg-gelo" />
+              )}
+              <div className="min-w-0 flex-1 text-xs leading-relaxed text-grafite/75">
                 <p className="text-[13px] font-semibold text-preto">{p.modelo}</p>
                 <p className="tabular-nums">{p.ah} Ah{p.cca ? `, ${p.cca} CCA` : ""}{p.garantia ? `, garantia ${p.garantia} meses` : ""}</p>
                 {p.medidas && <p className="tabular-nums">{p.medidas} cm</p>}
@@ -94,7 +98,7 @@ export function Produtos() {
 
   const escolherTipo = (id: CategoriaId) => {
     setTipo(id);
-    // a marca escolhida pode não existir para o novo tipo (Zetta é só para carro)
+    // a marca escolhida pode não existir para o novo tipo (ex.: não há Zetta para moto)
     if (marca && !linhasDe(id).some((l) => l.marca === marca)) setMarca("");
   };
   const enviar = (e: FormEvent) => {

@@ -752,10 +752,10 @@
   "revisar": null
  },
  {
-  "id": "zetta-z45",
+  "id": "zetta-z45d",
   "categoria": "Carro",
   "marca": "Zetta",
-  "modelo": "Z45",
+  "modelo": "Z45D",
   "ah": 45,
   "cca": 300,
   "garantia": 12,
@@ -764,7 +764,7 @@
   "fabricante": "Moura",
   "tecnologia": "Comum",
   "preco": null,
-  "foto": "img/produtos/zetta.webp",
+  "foto": "img/produtos/zetta-z45d.webp",
   "revisar": null
  },
  {
@@ -796,7 +796,7 @@
   "fabricante": "Moura",
   "tecnologia": "Comum",
   "preco": null,
-  "foto": "img/produtos/zetta.webp",
+  "foto": "img/produtos/zetta-z60d.webp",
   "revisar": null
  },
  {
@@ -812,7 +812,55 @@
   "fabricante": "Moura",
   "tecnologia": "Comum",
   "preco": null,
-  "foto": "img/produtos/zetta.webp",
+  "foto": "img/produtos/zetta-z70d.webp",
+  "revisar": null
+ },
+ {
+  "id": "zetta-z50ed",
+  "categoria": "Carro",
+  "marca": "Zetta",
+  "modelo": "Z50ED",
+  "ah": 50,
+  "cca": null,
+  "garantia": 12,
+  "medidas": null,
+  "peso": null,
+  "fabricante": "Moura",
+  "tecnologia": "Comum",
+  "preco": null,
+  "foto": "img/produtos/zetta-z50ed.webp",
+  "revisar": null
+ },
+ {
+  "id": "zetta-z100he",
+  "categoria": "Caminhão",
+  "marca": "Zetta",
+  "modelo": "Z100HE",
+  "ah": 100,
+  "cca": null,
+  "garantia": 12,
+  "medidas": null,
+  "peso": null,
+  "fabricante": "Moura",
+  "tecnologia": "Comum",
+  "preco": null,
+  "foto": "img/produtos/zetta-z100he.webp",
+  "revisar": null
+ },
+ {
+  "id": "zetta-z150bd",
+  "categoria": "Caminhão",
+  "marca": "Zetta",
+  "modelo": "Z150BD",
+  "ah": 150,
+  "cca": null,
+  "garantia": null,
+  "medidas": null,
+  "peso": null,
+  "fabricante": "Moura",
+  "tecnologia": "Comum",
+  "preco": null,
+  "foto": "img/produtos/zetta-z150bd.webp",
   "revisar": null
  },
  {

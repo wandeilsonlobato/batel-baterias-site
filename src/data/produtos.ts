@@ -52,11 +52,17 @@ export const doCategoria = (id: CategoriaId) => {
 
 export const nomeProduto = (p: Produto) => `${p.marca} ${p.modelo}`;
 
+/** Modelos com foto própria (enviada pela loja); os demais mostram só a imagem da linha. */
+const COM_FOTO = new Set(["zetta-z45d", "zetta-z50ed", "zetta-z60d", "zetta-z70d", "zetta-z100he", "zetta-z150bd"]);
+export const temFotoPropria = (p: Produto) => COM_FOTO.has(p.id) && p.foto !== null;
+
 export type Linha = { nome: string; marca: Marca; tecnologia: Produto["tecnologia"]; foto: string | null; modelos: Produto[] };
 
 /** Imagem de capa quando a linha tem mais de uma foto (padrão em CATALOGO-IMAGENS.md). */
 const CAPA: Record<string, string> = {
   "carro:Heliar": "img/produtos/heliar-original.webp",
+  "carro:Zetta": "img/produtos/zetta-z60d.webp",
+  "pesado:Zetta": "img/produtos/zetta-z150bd.webp",
   "pesado:Heliar": "img/produtos/heliar-caminhao.webp",
 };
 
