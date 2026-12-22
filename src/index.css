@@ -4,11 +4,12 @@
 @theme {
   --color-vermelho: #C71920;
   --color-vermelho-2: #A3131A;
+  --color-vermelho-claro: #F2545B; /* texto pequeno sobre fundo escuro */
   --color-preto: #171515;
   --color-preto-2: #100F0F;
   --color-grafite: #333333;
   --color-grafite-2: #222020;
-  --color-prata: #858585;
+  --color-prata: #63666C;
   --color-gelo: #F0F1F4;
   --font-sans: "Inter", system-ui, sans-serif;
   --font-titulo: "Montserrat", "Arial", sans-serif;
@@ -27,7 +28,7 @@
   /* Pequeno traço vermelho acima dos títulos de seção */
   .traco::before { content: ""; display: block; width: 28px; height: 3px; border-radius: 2px; background: var(--color-vermelho); margin-bottom: 14px; }
   /* Rótulo curto acima do título */
-  .rotulo { font-size: 13px; font-weight: 600; color: var(--color-vermelho); }
+  .rotulo { font-size: 13px; font-weight: 600; color: var(--color-vermelho-claro); }
 }
 
 /* Movimento só na entrada do topo */

@@ -121,7 +121,7 @@ export function Produtos() {
     window.open(linkWhatsApp(msg), "_blank", "noopener");
   };
 
-  const campo = "mt-1.5 min-h-11 w-full rounded-md border border-black/20 bg-white px-3 text-base outline-none placeholder:text-grafite/55 focus:border-preto";
+  const campo = "mt-1.5 min-h-11 w-full rounded-md border border-black/20 bg-white px-3 text-base outline-none placeholder:text-grafite/75 focus:border-preto";
 
   return (
     <section id="produtos" aria-labelledby="produtos-titulo" className="relative bg-gelo px-5 py-14 md:px-8 md:py-18">
@@ -146,7 +146,7 @@ export function Produtos() {
             </div>
           </fieldset>
 
-          <div className="mt-5 grid grid-cols-[1fr_6.5rem] items-end gap-3 md:grid-cols-[1fr_7rem_12rem_auto]">
+          <div className="mt-5 grid grid-cols-[1fr_6.5rem] items-end gap-3 lg:grid-cols-[1fr_7rem_12rem_auto]">
             <label className="text-sm font-semibold">Modelo do veículo
               <input required value={modelo} onChange={(e) => setModelo(e.target.value)} maxLength={60} autoComplete="off"
                      placeholder={VEICULO[tipo].exemplo} className={`${campo} font-normal`} />
@@ -155,13 +155,13 @@ export function Produtos() {
               <input value={ano} onChange={(e) => setAno(e.target.value.replace(/\D/g, ""))} maxLength={4} inputMode="numeric" autoComplete="off"
                      placeholder="2018" className={`${campo} font-normal`} />
             </label>
-            <label className="text-sm font-semibold max-md:col-span-2">Marca da bateria
+            <label className="text-sm font-semibold max-lg:col-span-2">Marca da bateria
               <select value={marca} onChange={(e) => setMarca(e.target.value)} className={`${campo} font-normal`}>
                 <option value="">Sem preferência</option>
                 {marcas.map((m) => <option key={m}>{m}</option>)}
               </select>
             </label>
-            <button type="submit" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-vermelho px-5 text-sm font-semibold text-white transition-colors hover:bg-vermelho-2 max-md:col-span-2">
+            <button type="submit" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-vermelho px-5 text-sm font-semibold text-white transition-colors hover:bg-vermelho-2 max-lg:col-span-2">
               <IconeWhatsApp className="size-4 shrink-0" />Enviar no WhatsApp
             </button>
           </div>

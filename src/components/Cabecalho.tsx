@@ -56,7 +56,7 @@ export function Cabecalho() {
             ))}
           </ul>
         </nav>
-        <BotaoWhats mensagem={MENSAGENS.principal} className="min-h-9! px-4! text-[13px]! max-sm:hidden">
+        <BotaoWhats mensagem={MENSAGENS.principal} className="min-h-9! px-4! text-[13px]! max-lg:ml-auto max-sm:hidden">
           Solicitar Orçamento
         </BotaoWhats>
         <button type="button" onClick={() => setAberto((v) => !v)} aria-expanded={aberto} aria-controls="menu-celular"
