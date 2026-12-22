@@ -1,6 +1,6 @@
 import { useId, useState } from "react";
 import { Plus } from "lucide-react";
-import { FAQ } from "../data/conteudo";
+import { useSite } from "../data/site";
 import { TituloSecao } from "./Revelar";
 
 function Item({ p, r }: { p: string; r: string }) {
@@ -23,11 +23,13 @@ function Item({ p, r }: { p: string; r: string }) {
 }
 
 export function Perguntas() {
+  const { faq } = useSite();
+  if (!faq.length) return null;
   return (
     <section aria-labelledby="faq-titulo" className="bg-preto px-5 py-14 md:px-8 md:py-18">
       <div className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-[1fr_2fr] lg:gap-16">
         <TituloSecao id="faq-titulo" titulo="Perguntas frequentes" claro texto="Não encontrou sua dúvida? Chame no WhatsApp." />
-        <ul className="border-t border-white/10">{FAQ.map((f) => <Item key={f.p} {...f} />)}</ul>
+        <ul className="border-t border-white/10">{faq.map((f) => <Item key={f.p} {...f} />)}</ul>
       </div>
     </section>
   );

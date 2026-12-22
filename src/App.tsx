@@ -8,8 +8,10 @@ import { TrocaLocal } from "./components/TrocaLocal";
 import { Perguntas } from "./components/Perguntas";
 import { Rodape } from "./components/Rodape";
 import { ZapFlutuante } from "./components/ZapFlutuante";
+import { useSite } from "./data/site";
 
 export default function App() {
+  useSite(); // redesenha a página inteira quando a planilha chega
   // Ao chegar com #secao na URL (ex.: redirecionamento de página antiga), rola até ela depois de montar.
   useEffect(() => {
     const id = decodeURIComponent(window.location.hash.slice(1));

@@ -1,17 +1,19 @@
 import { useMemo, useState, type FormEvent } from "react";
 import { BatteryFull, Check, ChevronDown } from "lucide-react";
 import { MENSAGENS } from "../config/empresa";
-import { CATEGORIAS, linhasDe, MARCAS, nomeProduto, temFotoPropria, type CategoriaId, type Linha, type Marca } from "../data/produtos";
+import { linhasDe, nomeProduto, reais, TIPOS, type CategoriaId, type Linha } from "../data/produtos";
+import { useSite } from "../data/site";
 import { linkWhatsApp } from "../lib/whatsapp";
 import { BotaoWhats } from "./Botao";
+import { Foto } from "./Foto";
 import { IconeWhatsApp } from "./Icones";
 import { TituloSecao } from "./Revelar";
 
-const VEICULO: Record<CategoriaId, { nome: string; na: string; foto: string; exemplo: string }> = {
-  carro: { nome: "Carro", na: "carro", foto: "/img/fotos/card-carro.webp", exemplo: "Ex.: Onix 1.0" },
-  moto: { nome: "Moto", na: "moto", foto: "/img/fotos/card-moto.webp", exemplo: "Ex.: CG 160" },
-  utilitario: { nome: "Van ou utilitário", na: "van ou utilitário", foto: "/img/fotos/card-van.webp", exemplo: "Ex.: Sprinter 415" },
-  pesado: { nome: "Caminhão ou ônibus", na: "caminhão ou ônibus", foto: "/img/fotos/card-caminhao.webp", exemplo: "Ex.: Volvo FH 460" },
+const VEICULO: Record<CategoriaId, { nome: string; na: string; foto: string; campo: "fotoCarro" | "fotoMoto" | "fotoVan" | "fotoCaminhao"; exemplo: string }> = {
+  carro: { nome: "Carro", na: "carro", campo: "fotoCarro", foto: "/img/fotos/card-carro.webp", exemplo: "Ex.: Onix 1.0" },
+  moto: { nome: "Moto", na: "moto", campo: "fotoMoto", foto: "/img/fotos/card-moto.webp", exemplo: "Ex.: CG 160" },
+  utilitario: { nome: "Van ou utilitário", na: "van ou utilitário", campo: "fotoVan", foto: "/img/fotos/card-van.webp", exemplo: "Ex.: Sprinter 415" },
+  pesado: { nome: "Caminhão ou ônibus", na: "caminhão ou ônibus", campo: "fotoCaminhao", foto: "/img/fotos/card-caminhao.webp", exemplo: "Ex.: Volvo FH 460" },
 };
 
 /**
@@ -23,13 +25,15 @@ const daUrl = () => {
   const c = q.get("categoria");
   const b = (q.get("busca") ?? "").toLowerCase();
   return {
-    tipo: CATEGORIAS.find((x) => x.id === c)?.id ?? ("carro" as CategoriaId),
-    marca: MARCAS.find((m) => b.startsWith(m.toLowerCase())) ?? ("" as const),
+    tipo: TIPOS.find((x) => x === c) ?? ("carro" as CategoriaId),
+    busca: b,
   };
 };
 
 const faixaAh = (l: Linha) => {
-  const min = l.modelos[0].ah, max = l.modelos[l.modelos.length - 1].ah;
+  const ahs = l.modelos.flatMap((p) => p.ah ?? []);
+  if (!ahs.length) return "";
+  const min = ahs[0], max = ahs[ahs.length - 1];
   return min === max ? `${min} Ah` : `${min} a ${max} Ah`;
 };
 const USO: Record<Linha["tecnologia"], string> = {
@@ -38,20 +42,25 @@ const USO: Record<Linha["tecnologia"], string> = {
   AGM: "AGM, para start-stop",
 };
 
-function CartaoLinha({ l, tipo }: { l: Linha; tipo: CategoriaId }) {
+function CartaoLinha({ l, tipo, selo }: { l: Linha; tipo: CategoriaId; selo: string }) {
+  const precos = l.modelos.flatMap((p) => p.preco ?? []);
+  const menor = Math.min(...precos);
   return (
     <li className="flex flex-col rounded-lg border border-black/8 bg-white p-3.5">
       <div className="grid grid-cols-[104px_1fr] items-center gap-x-4 sm:block">
         <div className="grid aspect-square place-items-center overflow-hidden rounded-md bg-gelo sm:aspect-[4/3]">
-          {l.foto
-            ? <img src={`/${l.foto}`} alt={`Bateria da linha ${l.nome}`} loading="lazy" decoding="async" width={480} height={360} className="size-full object-contain" />
-            : <BatteryFull className="size-7 text-prata" strokeWidth={1.4} aria-hidden="true" />}
+          <Foto src={l.foto} alt={`Bateria da linha ${l.nome}`} loading="lazy" decoding="async" width={480} height={360} className="size-full object-contain"
+                senao={<BatteryFull className="size-7 text-prata" strokeWidth={1.4} aria-hidden="true" />} />
         </div>
         <div className="sm:mt-3">
           <h4 className="font-titulo text-lg leading-tight font-bold">{l.nome}</h4>
-          <p className="mt-1 text-[13px] text-grafite/75">{USO[l.tecnologia]}</p>
+          <p className="mt-1 text-[13px] text-grafite/75">{l.descricao || USO[l.tecnologia]}</p>
           <p className="text-[13px] text-grafite/75">{faixaAh(l)}</p>
-          <p className="mt-1 text-[13px] font-medium text-grafite">Preço à base de troca</p>
+          {precos.length > 0 && (
+            <p className="mt-1.5 text-[13px] text-grafite">{Math.max(...precos) > menor || precos.length < l.modelos.length ? "A partir de " : ""}
+              <strong className="font-titulo text-base font-bold text-preto tabular-nums">{reais(menor)}</strong></p>
+          )}
+          {selo && <p className="mt-1 text-[13px] font-medium text-grafite">{selo}</p>}
         </div>
       </div>
       <BotaoWhats mensagem={MENSAGENS.linha(l.nome, VEICULO[tipo].na)} variante="contorno-escuro"
@@ -59,20 +68,20 @@ function CartaoLinha({ l, tipo }: { l: Linha; tipo: CategoriaId }) {
                   rotulo={`Consultar bateria ${l.nome} no WhatsApp`}>Consultar no WhatsApp</BotaoWhats>
       <details className="group mt-1.5">
         <summary className="flex min-h-11 cursor-pointer list-none items-center justify-center gap-1 text-[13px] font-medium text-grafite hover:text-vermelho [&::-webkit-details-marker]:hidden">
-          Ver {l.modelos.length} modelos
+          {l.modelos.length === 1 ? "Ver modelo" : `Ver ${l.modelos.length} modelos`}
           <ChevronDown className="size-3.5 transition-transform group-open:rotate-180" aria-hidden="true" />
         </summary>
         <ul className="divide-y divide-black/8 border-t border-black/8">
           {l.modelos.map((p) => (
             <li key={p.id} className="flex items-center justify-between gap-2 py-2">
-              {temFotoPropria(p) && (
-                <img src={`/${p.foto}`} alt={`Bateria ${nomeProduto(p)}`} loading="lazy" decoding="async" width={480} height={360}
-                     className="w-16 shrink-0 rounded bg-gelo" />
-              )}
+              <Foto src={p.foto} alt={`Bateria ${nomeProduto(p)}`} loading="lazy" decoding="async" width={480} height={360}
+                    className="aspect-[4/3] w-16 shrink-0 rounded bg-gelo object-contain" />
               <div className="min-w-0 flex-1 text-xs leading-relaxed text-grafite/75">
                 <p className="text-[13px] font-semibold text-preto">{p.modelo}</p>
-                <p className="tabular-nums">{p.ah} Ah{p.cca ? `, ${p.cca} CCA` : ""}{p.garantia ? `, garantia ${p.garantia} meses` : ""}</p>
+                {p.preco && <p className="text-[13px] font-semibold text-vermelho tabular-nums">{reais(p.preco)}</p>}
+                <p className="tabular-nums">{[p.ah && `${p.ah} Ah`, p.cca && `${p.cca} CCA`, p.garantia && `garantia ${p.garantia} meses`].filter(Boolean).join(", ")}</p>
                 {p.medidas && <p className="tabular-nums">{p.medidas} cm</p>}
+                {p.descricao && <p>{p.descricao}</p>}
               </div>
               <a href={linkWhatsApp(MENSAGENS.produto(nomeProduto(p)))} target="_blank" rel="noopener"
                  aria-label={`Consultar preço da bateria ${nomeProduto(p)} no WhatsApp`}
@@ -89,18 +98,22 @@ function CartaoLinha({ l, tipo }: { l: Linha; tipo: CategoriaId }) {
 
 export function Produtos() {
   const [tipo, setTipo] = useState<CategoriaId>(() => daUrl().tipo);
-  const [marca, setMarca] = useState<Marca | "">(() => daUrl().marca);
+  const [escolhida, setMarca] = useState<string | null>(null); // null = ainda vale a marca da URL
+  const [busca] = useState(() => daUrl().busca);
   const [modelo, setModelo] = useState("");
   const [ano, setAno] = useState("");
 
-  const linhas = useMemo(() => linhasDe(tipo), [tipo]);
-  const marcas = MARCAS.filter((m) => linhas.some((l) => l.marca === m));
+  const site = useSite();
+  const t = site.textos;
+  const linhas = useMemo(() => linhasDe(tipo, site), [tipo, site]);
+  const marcas = [...new Set(linhas.map((l) => l.marca))];
+  // marca que não existe para o tipo escolhido (ou saiu da planilha) vale como "sem preferência"
+  const marca = marcas.find((m) => (escolhida === null ? busca.startsWith(m.toLowerCase()) : m === escolhida)) ?? "";
   const visiveis = marca ? linhas.filter((l) => l.marca === marca) : linhas;
 
   const escolherTipo = (id: CategoriaId) => {
     setTipo(id);
-    // a marca escolhida pode não existir para o novo tipo (ex.: não há Zetta para moto)
-    if (marca && !linhasDe(id).some((l) => l.marca === marca)) setMarca("");
+    setMarca(marca && linhasDe(id, site).some((l) => l.marca === marca) ? marca : "");
   };
   const enviar = (e: FormEvent) => {
     e.preventDefault();
@@ -113,17 +126,17 @@ export function Produtos() {
   return (
     <section id="produtos" aria-labelledby="produtos-titulo" className="relative bg-gelo px-5 py-14 md:px-8 md:py-18">
       <div className="mx-auto max-w-6xl">
-        <TituloSecao id="produtos-titulo" titulo="Qual é o seu veículo?"
-          texto="Escolha o tipo, escreva o modelo e envie. A equipe da Batel responde no WhatsApp com a bateria certa e o preço." />
+        <TituloSecao id="produtos-titulo" titulo={t.buscaTitulo}
+          texto={t.buscaTexto} />
 
         <form onSubmit={enviar} className="mt-8 rounded-lg border border-black/8 bg-white p-4 md:p-6">
           <fieldset>
             <legend className="text-sm font-semibold">Tipo de veículo</legend>
             <div className="mt-2.5 grid grid-cols-2 gap-3 lg:grid-cols-4">
-              {CATEGORIAS.map(({ id }) => (
+              {TIPOS.map((id) => (
                 <label key={id} className="group relative cursor-pointer overflow-hidden rounded-md border-2 border-transparent bg-gelo transition-colors has-checked:border-vermelho has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-vermelho">
                   <input type="radio" name="tipo" value={id} checked={tipo === id} onChange={() => escolherTipo(id)} className="sr-only" />
-                  <img src={VEICULO[id].foto} alt="" loading="lazy" decoding="async" width={800} height={600} className="aspect-[16/9] w-full object-cover" />
+                  <Foto src={t[VEICULO[id].campo]} reserva={VEICULO[id].foto} alt="" loading="lazy" decoding="async" width={800} height={600} className="aspect-[16/9] w-full object-cover" />
                   <span className="flex min-h-11 items-center justify-between gap-2 px-3 py-2 text-sm leading-tight font-semibold">
                     {VEICULO[id].nome}
                     <Check className={`size-4 shrink-0 text-vermelho ${tipo === id ? "" : "invisible"}`} strokeWidth={3} aria-hidden="true" />
@@ -143,7 +156,7 @@ export function Produtos() {
                      placeholder="2018" className={`${campo} font-normal`} />
             </label>
             <label className="text-sm font-semibold max-md:col-span-2">Marca da bateria
-              <select value={marca} onChange={(e) => setMarca(e.target.value as Marca | "")} className={`${campo} font-normal`}>
+              <select value={marca} onChange={(e) => setMarca(e.target.value)} className={`${campo} font-normal`}>
                 <option value="">Sem preferência</option>
                 {marcas.map((m) => <option key={m}>{m}</option>)}
               </select>
@@ -152,9 +165,7 @@ export function Produtos() {
               <IconeWhatsApp className="size-4 shrink-0" />Enviar no WhatsApp
             </button>
           </div>
-          <p className="mt-4 text-[13px] text-grafite/75">
-            Os preços informados no atendimento são à base de troca: valem com a entrega da sua bateria usada.
-          </p>
+          {t.trocaAviso && <p className="mt-4 text-[13px] text-grafite/75">{t.trocaAviso}</p>}
         </form>
 
         <div id="modelos" className="mt-12 scroll-mt-4">
@@ -162,10 +173,11 @@ export function Produtos() {
             {marca ? `Baterias ${marca}` : "Baterias"} para {VEICULO[tipo].na}
           </h3>
           <ul className="mt-5 grid items-start gap-3 sm:grid-cols-2 md:gap-4 lg:grid-cols-4">
-            {visiveis.map((l) => <CartaoLinha key={`${tipo}-${l.nome}`} l={l} tipo={tipo} />)}
+            {visiveis.map((l) => <CartaoLinha key={`${tipo}-${l.nome}`} l={l} tipo={tipo} selo={t.trocaSelo} />)}
           </ul>
+          {!linhas.length && <p className="text-[15px] text-grafite/75">Consulte os modelos disponíveis pelo WhatsApp.</p>}
           <p className="mt-6 text-[13px] text-grafite/75">
-            Imagens ilustrativas de cada linha. Também trabalhamos com baterias estacionárias e para nobreak.{" "}
+            {t.catalogoFim}{" "}
             <a href={linkWhatsApp(MENSAGENS.estacionaria)} target="_blank" rel="noopener" className="font-semibold text-preto underline underline-offset-4 hover:text-vermelho">Consultar no WhatsApp</a>
           </p>
         </div>

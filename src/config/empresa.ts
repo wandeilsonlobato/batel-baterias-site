@@ -1,38 +1,10 @@
-/**
- * Todas as informações comerciais da Batel ficam aqui.
- * Para mudar telefone, horário, endereço ou textos de WhatsApp, edite só este arquivo.
- */
-export const WHATSAPP_NUMBER = "5511998073326";
+/** Dados fixos da loja. Telefone, endereço, horário e textos vêm da planilha (src/data/site.ts). */
+export const LINK_AVALIACOES = "https://www.google.com/search?q=batel+baterias+sao+paulo";
 
-export const EMPRESA = {
-  nome: "Batel Baterias",
-  descricao:
-    "Loja especializada em baterias automotivas em Vila Perus, São Paulo. Baterias para carro, moto, utilitário e veículos pesados.",
-  whatsappTexto: "(11) 99807-3326",
-  telefone: "551139188657", // fixo que aparece no site atual
-  telefoneTexto: "(11) 3918-8657",
-  email: "contato@bateriasbatel.com.br",
-  instagram: "batelbaterias", // deixe "" para esconder
-  endereco: {
-    rua: "Rua Mogeiro, 407",
-    bairro: "Vila Perus",
-    cidade: "São Paulo",
-    uf: "SP",
-    cep: "05206-240",
-  },
-  // Horário publicado no site atual da Batel. Deixe a lista vazia para esconder.
-  horario: [
-    { dias: "Segunda a sexta", horas: "8h às 18h" },
-    { dias: "Sábado", horas: "8h às 16h" },
-  ],
-  avaliacoesGoogle: 79,
-  links: {
-    mapa: "https://www.google.com/maps/search/?api=1&query=Batel+Baterias+Rua+Mogeiro+407+Vila+Perus+Sao+Paulo",
-    mapaEmbed: "https://www.google.com/maps?q=Rua+Mogeiro+407+Vila+Perus+Sao+Paulo+SP&output=embed",
-    avaliacoes: "https://www.google.com/search?q=batel+baterias+sao+paulo",
-  },
-  site: "https://bateriasbatel.com.br",
-} as const;
+type Endereco = { rua: string; bairro: string; cidade: string; uf: string };
+const local = (e: Endereco) => encodeURIComponent(`${e.rua}, ${e.bairro}, ${e.cidade} ${e.uf}`);
+export const linkMapa = (e: Endereco) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent("Batel Baterias ")}${local(e)}`;
+export const mapaEmbutido = (e: Endereco) => `https://www.google.com/maps?q=${local(e)}&output=embed`;
 
 /** Mensagens que abrem prontas no WhatsApp. */
 export const MENSAGENS = {

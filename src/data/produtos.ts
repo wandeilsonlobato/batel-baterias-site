@@ -1,80 +1,28 @@
-import lista from "./produtos.json";
+import { siteAtual, type CategoriaId, type Produto, type Site } from "./site";
 
-/** Gerado a partir da planilha da Batel (ferramentas/gerar-catalogo.py no projeto do site). */
-export type Produto = {
-  id: string;
-  categoria: "Carro" | "Moto" | "Caminhão" | "Van" | "Estacionária" | "Nobreak";
-  marca: string;
-  modelo: string;
-  ah: number;
-  cca: number | null;
-  /** null = a loja ainda não informou; o site omite o campo. */
-  garantia: number | null;
-  medidas: string | null;
-  peso: number | null;
-  fabricante: string;
-  tecnologia: "Comum" | "EFB" | "AGM";
-  preco: number | null;
-  /** Imagem padronizada da linha (ou do modelo); null quando não há foto adequada. */
-  foto: string | null;
-};
+export type { CategoriaId, Produto };
+export const TIPOS: CategoriaId[] = ["carro", "moto", "utilitario", "pesado"];
 
-/**
- * Marcas mostradas no site. A loja costuma rotacionar marcas: para trocar, edite só esta lista.
- * Os dados das outras marcas continuam guardados em produtos.json.
- */
-export const MARCAS = ["Moura", "Heliar", "Zetta"] as const;
-export type Marca = (typeof MARCAS)[number];
+/** Um cartão do catálogo: todos os modelos de uma linha (Moura, Moura AGM...) para um tipo de veículo. */
+export type Linha = { nome: string; marca: string; tecnologia: Produto["tecnologia"]; foto: string | null; descricao: string; modelos: Produto[] };
 
-/** "Moura AGM" e "Moura EFB" são linhas da marca Moura. */
-const marcaDe = (p: Produto) => MARCAS.find((m) => p.marca === m || p.marca.startsWith(`${m} `));
+export const nomeProduto = (p: Produto) => `${p.linha} ${p.modelo}`;
+export const reais = (v: number) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 
-export const PRODUTOS = (lista as Produto[]).filter(marcaDe);
-
-/** As quatro categorias pedidas, mapeadas para as categorias da planilha. */
-export const CATEGORIAS = [
-  { id: "carro", titulo: "Baterias para carros", curto: "Carros", planilha: ["Carro"], foto: "/img/fotos/carro.webp",
-    texto: "Linhas comuns e start-stop (EFB e AGM) para carros de passeio." },
-  { id: "moto", titulo: "Baterias para motos", curto: "Motos", planilha: ["Moto"], foto: "/img/fotos/moto.webp",
-    texto: "Baterias seladas para motos de baixa e alta cilindrada." },
-  { id: "utilitario", titulo: "Baterias para utilitários", curto: "Utilitários", planilha: ["Van"], foto: "/img/fotos/van.webp",
-    texto: "Mais capacidade para vans e utilitários que rodam o dia inteiro." },
-  { id: "pesado", titulo: "Baterias para veículos pesados", curto: "Pesados", planilha: ["Caminhão"], foto: "/img/fotos/caminhao.webp",
-    texto: "Alta capacidade de partida para caminhões e ônibus." },
-] as const;
-
-export type CategoriaId = (typeof CATEGORIAS)[number]["id"];
-
-export const doCategoria = (id: CategoriaId) => {
-  const c = CATEGORIAS.find((x) => x.id === id)!;
-  return PRODUTOS.filter((p) => (c.planilha as readonly string[]).includes(p.categoria));
-};
-
-export const nomeProduto = (p: Produto) => `${p.marca} ${p.modelo}`;
-
-/** Modelos com foto própria (enviada pela loja); os demais mostram só a imagem da linha. */
-const COM_FOTO = new Set(["zetta-z45d", "zetta-z50ed", "zetta-z60d", "zetta-z70d", "zetta-z100he", "zetta-z150bd"]);
-export const temFotoPropria = (p: Produto) => COM_FOTO.has(p.id) && p.foto !== null;
-
-export type Linha = { nome: string; marca: Marca; tecnologia: Produto["tecnologia"]; foto: string | null; modelos: Produto[] };
-
-/** Imagem de capa quando a linha tem mais de uma foto (padrão em CATALOGO-IMAGENS.md). */
-const CAPA: Record<string, string> = {
-  "carro:Heliar": "img/produtos/heliar-original.webp",
-  "carro:Zetta": "img/produtos/zetta-z60d.webp",
-  "pesado:Zetta": "img/produtos/zetta-z150bd.webp",
-  "pesado:Heliar": "img/produtos/heliar-caminhao.webp",
-};
-
-/** Agrupa os modelos de um tipo de veículo por linha (Moura, Moura AGM...), na ordem de MARCAS. */
-export const linhasDe = (id: CategoriaId): Linha[] => {
+/** Agrupa por linha, na ordem das marcas da planilha (marca fora da lista vai para o fim). */
+export const linhasDe = (tipo: CategoriaId, site: Site = siteAtual()): Linha[] => {
   const grupos = new Map<string, Produto[]>();
-  for (const p of doCategoria(id)) grupos.set(p.marca, [...(grupos.get(p.marca) ?? []), p]);
+  for (const p of site.produtos) if (p.tipo === tipo) grupos.set(p.linha, [...(grupos.get(p.linha) ?? []), p]);
+  const ordem = (m: string) => { const i = site.marcas.indexOf(m); return i < 0 ? site.marcas.length : i; };
+  const simples = (t: string) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
   return [...grupos]
-    .map(([nome, ps]) => ({
-      nome, marca: marcaDe(ps[0])!, tecnologia: ps[0].tecnologia,
-      foto: CAPA[`${id}:${nome}`] ?? ps[0].foto,
-      modelos: [...ps].sort((a, b) => a.ah - b.ah),
-    }))
-    .sort((a, b) => MARCAS.indexOf(a.marca) - MARCAS.indexOf(b.marca));
+    .map(([nome, ps]) => {
+      const extra = site.linhas.find((l) => l.tipo === tipo && l.nome === simples(nome));
+      return {
+        nome, marca: ps[0].marca, tecnologia: ps[0].tecnologia, descricao: extra?.descricao ?? "",
+        foto: extra?.foto ?? ps.find((p) => p.foto)?.foto ?? null,
+        modelos: [...ps].sort((a, b) => (a.ah ?? 0) - (b.ah ?? 0)),
+      };
+    })
+    .sort((a, b) => ordem(a.marca) - ordem(b.marca) || a.marca.localeCompare(b.marca));
 };
