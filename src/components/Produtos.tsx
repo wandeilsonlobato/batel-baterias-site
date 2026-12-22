@@ -51,6 +51,7 @@ function CartaoLinha({ l, tipo }: { l: Linha; tipo: CategoriaId }) {
           <h4 className="font-titulo text-lg leading-tight font-bold">{l.nome}</h4>
           <p className="mt-1 text-[13px] text-grafite/75">{USO[l.tecnologia]}</p>
           <p className="text-[13px] text-grafite/75">{faixaAh(l)}</p>
+          <p className="mt-1 text-[13px] font-medium text-grafite">Preço à base de troca</p>
         </div>
       </div>
       <BotaoWhats mensagem={MENSAGENS.linha(l.nome, VEICULO[tipo].na)} variante="contorno-escuro"
