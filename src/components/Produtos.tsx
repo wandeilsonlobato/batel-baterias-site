@@ -151,6 +151,9 @@ export function Produtos() {
               <IconeWhatsApp className="size-4 shrink-0" />Enviar no WhatsApp
             </button>
           </div>
+          <p className="mt-4 text-[13px] text-grafite/75">
+            Os preços informados no atendimento são à base de troca: valem com a entrega da sua bateria usada.
+          </p>
         </form>
 
         <div id="modelos" className="mt-12 scroll-mt-4">

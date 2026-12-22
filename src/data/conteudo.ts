@@ -20,6 +20,8 @@ export const FAQ = [
     r: "Envie no WhatsApp a marca, o modelo e o ano do veículo, ou uma foto da etiqueta da bateria atual. A equipe indica as opções compatíveis." },
   { p: "Quais tipos de baterias estão disponíveis?",
     r: "Baterias Moura, Heliar e Zetta para carros e veículos pesados, e Moura e Heliar para carros com start-stop, motos e utilitários. A disponibilidade de cada modelo é confirmada no atendimento." },
+  { p: "O que é preço à base de troca?",
+    r: "É o preço para quem entrega a bateria usada na compra. Se você não tiver a bateria antiga, avise no atendimento para receber o valor correto." },
   { p: "Quais são as formas de pagamento?",
     r: "As formas de pagamento e o parcelamento são informados no atendimento, pelo WhatsApp ou na loja." },
   { p: "Como chegar à loja?",
