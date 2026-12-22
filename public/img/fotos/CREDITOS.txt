@@ -1,0 +1,14 @@
+Fotos do Unsplash (licença Unsplash: uso comercial livre, sem atribuição obrigatória).
+topo.webp        https://unsplash.com/photos/9de3ff9e93e2 (photo-1597766321604-9de3ff9e93e2)
+carro.webp       photo-1592318348310-f31b61a931c8
+moto.webp        photo-1568772585407-9361f9bf3a87
+caminhao.webp    photo-1611746351408-c0a1346be8e8
+van.webp         photo-1641199788912-9a7385a35c82
+estacionaria.webp photo-1780445392792-556e5609c5ab
+nobreak.webp     photo-1762163516269-3c143e04175c
+entrega.webp     photo-1617347454431-f49d7ff5c3b1
+cidade.webp      photo-1647435269917-2cd30e5559ba
+heroi.webp         photo-1750380328422-fbe02f196300
+faixa.webp         photo-1626621394541-b9a48e35a95d
+card-carro.webp    photo-1616591938558-fb03d845567b
+card-caminhao.webp photo-1695222833131-54ee679ae8e5
