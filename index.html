@@ -2,6 +2,26 @@
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
+    <script>
+      /* Logo após uma publicação, os arquivos da página podem demorar alguns segundos: tenta de novo sozinha (até 5 vezes). */
+      (function () {
+        var falhou = false;
+        addEventListener("error", function (e) {
+          var u = e.target && (e.target.src || e.target.href);
+          if (falhou || typeof u !== "string" || u.indexOf("/assets/") < 0) return;
+          falhou = true;
+          try {
+            var n = Number(sessionStorage.getItem("batel-tentativa")) || 0;
+            if (n >= 5) return;
+            sessionStorage.setItem("batel-tentativa", n + 1);
+            setTimeout(function () { location.reload(); }, 1500 + n * 1000);
+          } catch (_) {}
+        }, true);
+        addEventListener("load", function () {
+          if (!falhou) try { sessionStorage.removeItem("batel-tentativa"); } catch (_) {}
+        });
+      })();
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Batel Baterias | Baterias Automotivas</title>
     <meta name="description" content="Conheça a Batel Baterias. Encontre soluções em baterias automotivas e solicite seu orçamento diretamente pelo WhatsApp." />
