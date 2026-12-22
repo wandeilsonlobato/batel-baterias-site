@@ -16,3 +16,4 @@ npm run build    # gera a pasta dist/
 - `src/data/conteudo.ts`: diferenciais, depoimentos e perguntas frequentes.
 - `src/data/produtos.json`: catálogo de baterias (gerado da planilha da Batel).
 - `public/img/fotos/CREDITOS.txt`: origem das fotos (Unsplash).
+- `CATALOGO-IMAGENS.md`: padrão das imagens do catálogo; `py ferramentas/padronizar-fotos.py` gera as imagens a partir de `fotos-origem/`.

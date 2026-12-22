@@ -14,7 +14,8 @@ export type Produto = {
   fabricante: string;
   tecnologia: "Comum" | "EFB" | "AGM";
   preco: number | null;
-  foto: string;
+  /** Imagem padronizada da linha (ou do modelo); null quando não há foto adequada. */
+  foto: string | null;
 };
 
 export const PRODUTOS = lista as Produto[];
@@ -41,11 +42,9 @@ export const doCategoria = (id: CategoriaId) => {
 export const nomeProduto = (p: Produto) => `${p.marca} ${p.modelo}`;
 
 /**
- * Modelos cuja foto é do próprio modelo (pelo nome do arquivo de origem no site antigo).
- * Os demais usam uma foto da linha/marca e o card avisa isso.
+ * Modelos cuja imagem é comprovadamente do próprio modelo: arquivo de origem com o nome
+ * do modelo e imagem que não se repete em outros modelos. Os demais usam a foto da linha.
+ * Padrão completo em CATALOGO-IMAGENS.md.
  */
-const FOTO_DO_MODELO = new Set([
-  "heliar-hgr60dd", "heliar-hg45bd", "heliar-hf48bd", "heliar-htz6l", "heliar-htz7l",
-  "heliar-rt100le", "heliar-hg95md", "strada-st60dd", "strada-150",
-]);
-export const fotoDoModelo = (p: Produto) => FOTO_DO_MODELO.has(p.id);
+const FOTO_DO_MODELO = new Set(["heliar-hgr60dd", "heliar-hf48bd", "heliar-rt100le", "heliar-hg95md"]);
+export const fotoDoModelo = (p: Produto) => p.foto !== null && FOTO_DO_MODELO.has(p.id);

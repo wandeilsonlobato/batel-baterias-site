@@ -12,7 +12,7 @@
   "fabricante": "Moura",
   "tecnologia": "Comum",
   "preco": null,
-  "foto": "img/produtos/f01.webp",
+  "foto": "img/produtos/moura.webp",
   "revisar": null
  },
  {
@@ -28,7 +28,7 @@
   "fabricante": "Moura",
   "tecnologia": "Comum",
   "preco": null,
-  "foto": "img/produtos/f01.webp",
+  "foto": "img/produtos/moura.webp",
   "revisar": null
  },
  {
@@ -44,7 +44,7 @@
   "fabricante": "Moura",
   "tecnologia": "Comum",
   "preco": null,
-  "foto": "img/produtos/f01.webp",
+  "foto": "img/produtos/moura.webp",
   "revisar": null
  },
  {
@@ -60,7 +60,7 @@
   "fabricante": "Moura",
   "tecnologia": "Comum",
   "preco": null,
-  "foto": "img/produtos/f01.webp",
+  "foto": "img/produtos/moura.webp",
   "revisar": null
  },
  {
@@ -76,7 +76,7 @@
   "fabricante": "Moura",
   "tecnologia": "Comum",
   "preco": null,
-  "foto": "img/produtos/f01.webp",
+  "foto": "img/produtos/moura.webp",
   "revisar": null
  },
  {
@@ -92,7 +92,7 @@
   "fabricante": "Moura",
   "tecnologia": "AGM",
   "preco": null,
-  "foto": "img/produtos/f02.webp",
+  "foto": "img/produtos/moura-agm.webp",
   "revisar": null
  },
  {
@@ -108,7 +108,7 @@
   "fabricante": "Moura",
   "tecnologia": "AGM",
   "preco": null,
-  "foto": "img/produtos/f02.webp",
+  "foto": "img/produtos/moura-agm.webp",
   "revisar": null
  },
  {
@@ -124,7 +124,7 @@
   "fabricante": "Moura",
   "tecnologia": "AGM",
   "preco": null,
-  "foto": "img/produtos/f02.webp",
+  "foto": "img/produtos/moura-agm.webp",
   "revisar": null
  },
  {
@@ -140,7 +140,7 @@
   "fabricante": "Moura",
   "tecnologia": "AGM",
   "preco": null,
-  "foto": "img/produtos/f02.webp",
+  "foto": "img/produtos/moura-agm.webp",
   "revisar": null
  },
  {
@@ -156,7 +156,7 @@
   "fabricante": "Moura",
   "tecnologia": "AGM",
   "preco": null,
-  "foto": "img/produtos/f02.webp",
+  "foto": "img/produtos/moura-agm.webp",
   "revisar": null
  },
  {
@@ -172,7 +172,7 @@
   "fabricante": "Moura",
   "tecnologia": "EFB",
   "preco": null,
-  "foto": "img/produtos/f03.webp",
+  "foto": "img/produtos/moura-efb.webp",
   "revisar": null
  },
  {
@@ -188,7 +188,7 @@
   "fabricante": "Moura",
   "tecnologia": "EFB",
   "preco": null,
-  "foto": "img/produtos/f03.webp",
+  "foto": "img/produtos/moura-efb.webp",
   "revisar": null
  },
  {
@@ -204,7 +204,7 @@
   "fabricante": "Moura",
   "tecnologia": "EFB",
   "preco": null,
-  "foto": "img/produtos/f03.webp",
+  "foto": "img/produtos/moura-efb.webp",
   "revisar": "Peso 17,0 kg parece baixo (o de 72Ah tem 20,5)"
  },
  {
@@ -220,7 +220,7 @@
   "fabricante": "Heliar",
   "tecnologia": "Comum",
   "preco": null,
-  "foto": "img/produtos/f04.webp",
+  "foto": "img/produtos/heliar-hgr60dd.webp",
   "revisar": null
  },
  {
@@ -236,7 +236,7 @@
   "fabricante": "Heliar",
   "tecnologia": "Comum",
   "preco": null,
-  "foto": "img/produtos/f06.webp",
+  "foto": "img/produtos/heliar-free.webp",
   "revisar": null
  },
  {
@@ -252,7 +252,7 @@
   "fabricante": "Heliar",
   "tecnologia": "Comum",
   "preco": null,
-  "foto": "img/produtos/f05.webp",
+  "foto": "img/produtos/heliar-original.webp",
   "revisar": null
  },
  {
@@ -268,7 +268,7 @@
   "fabricante": "Heliar",
   "tecnologia": "Comum",
   "preco": null,
-  "foto": "img/produtos/f06.webp",
+  "foto": "img/produtos/heliar-free.webp",
   "revisar": null
  },
  {
@@ -284,7 +284,7 @@
   "fabricante": "Heliar",
   "tecnologia": "Comum",
   "preco": null,
-  "foto": "img/produtos/f07.webp",
+  "foto": "img/produtos/heliar-original.webp",
   "revisar": "Foto é do arquivo HG50GD"
  },
  {
@@ -300,7 +300,7 @@
   "fabricante": "Heliar",
   "tecnologia": "AGM",
   "preco": null,
-  "foto": "img/produtos/f08.webp",
+  "foto": "img/produtos/heliar-agm.webp",
   "revisar": null
  },
  {
@@ -316,7 +316,7 @@
   "fabricante": "Heliar",
   "tecnologia": "AGM",
   "preco": null,
-  "foto": "img/produtos/f08.webp",
+  "foto": "img/produtos/heliar-agm.webp",
   "revisar": null
  },
  {
@@ -332,7 +332,7 @@
   "fabricante": "Heliar",
   "tecnologia": "AGM",
   "preco": null,
-  "foto": "img/produtos/f08.webp",
+  "foto": "img/produtos/heliar-agm.webp",
   "revisar": null
  },
  {
@@ -348,7 +348,7 @@
   "fabricante": "Heliar",
   "tecnologia": "AGM",
   "preco": null,
-  "foto": "img/produtos/f08.webp",
+  "foto": "img/produtos/heliar-agm.webp",
   "revisar": null
  },
  {
@@ -364,7 +364,7 @@
   "fabricante": "Heliar",
   "tecnologia": "AGM",
   "preco": null,
-  "foto": "img/produtos/f08.webp",
+  "foto": "img/produtos/heliar-agm.webp",
   "revisar": null
  },
  {
@@ -380,7 +380,7 @@
   "fabricante": "Heliar",
   "tecnologia": "EFB",
   "preco": null,
-  "foto": "img/produtos/f09.webp",
+  "foto": "img/produtos/heliar-efb.webp",
   "revisar": null
  },
  {
@@ -396,7 +396,7 @@
   "fabricante": "Heliar",
   "tecnologia": "EFB",
   "preco": null,
-  "foto": "img/produtos/f09.webp",
+  "foto": "img/produtos/heliar-efb.webp",
   "revisar": null
  },
  {
@@ -412,7 +412,7 @@
   "fabricante": "Heliar",
   "tecnologia": "Comum",
   "preco": null,
-  "foto": "img/produtos/f10.webp",
+  "foto": "img/produtos/strada.webp",
   "revisar": "Conferir foto"
  },
  {
@@ -428,7 +428,7 @@
   "fabricante": "Heliar",
   "tecnologia": "Comum",
   "preco": null,
-  "foto": "img/produtos/f11.webp",
+  "foto": "img/produtos/strada.webp",
   "revisar": "Conferir foto"
  },
  {
@@ -444,7 +444,7 @@
   "fabricante": "Heliar",
   "tecnologia": "Comum",
   "preco": null,
-  "foto": "img/produtos/f12.webp",
+  "foto": "img/produtos/strada.webp",
   "revisar": "Conferir foto"
  },
  {
@@ -460,7 +460,7 @@
   "fabricante": "Heliar",
   "tecnologia": "Comum",
   "preco": null,
-  "foto": "img/produtos/f13.webp",
+  "foto": "img/produtos/strada.webp",
   "revisar": "Conferir foto"
  },
  {
@@ -476,7 +476,7 @@
   "fabricante": "Heliar",
   "tecnologia": "Comum",
   "preco": null,
-  "foto": "img/produtos/f14.webp",
+  "foto": "img/produtos/strada.webp",
   "revisar": "Conferir foto"
  },
  {
@@ -492,7 +492,7 @@
   "fabricante": "Heliar",
   "tecnologia": "Comum",
   "preco": null,
-  "foto": "img/produtos/f15.webp",
+  "foto": "img/produtos/america.webp",
   "revisar": null
  },
  {
@@ -508,7 +508,7 @@
   "fabricante": "Heliar",
   "tecnologia": "Comum",
   "preco": null,
-  "foto": "img/produtos/f15.webp",
+  "foto": "img/produtos/america.webp",
   "revisar": "Código igual ao da Strada"
  },
  {
@@ -524,7 +524,7 @@
   "fabricante": "Heliar",
   "tecnologia": "Comum",
   "preco": null,
-  "foto": "img/produtos/f15.webp",
+  "foto": "img/produtos/america.webp",
   "revisar": "Código igual ao da Strada"
  },
  {
@@ -540,7 +540,7 @@
   "fabricante": "Heliar",
   "tecnologia": "Comum",
   "preco": null,
-  "foto": "img/produtos/f15.webp",
+  "foto": "img/produtos/america.webp",
   "revisar": "Código da Strada; medidas e peso iguais aos do 70Ah"
  },
  {
@@ -556,7 +556,7 @@
   "fabricante": "Heliar",
   "tecnologia": "Comum",
   "preco": null,
-  "foto": "img/produtos/f15.webp",
+  "foto": "img/produtos/america.webp",
   "revisar": "Código igual ao da Strada"
  },
  {
@@ -572,7 +572,7 @@
   "fabricante": "Cral",
   "tecnologia": "Comum",
   "preco": null,
-  "foto": "img/produtos/f16.webp",
+  "foto": "img/produtos/duralight.webp",
   "revisar": null
  },
  {
@@ -588,7 +588,7 @@
   "fabricante": "Cral",
   "tecnologia": "Comum",
   "preco": null,
-  "foto": "img/produtos/f16.webp",
+  "foto": "img/produtos/duralight.webp",
   "revisar": null
  },
  {
@@ -604,7 +604,7 @@
   "fabricante": "Cral",
   "tecnologia": "Comum",
   "preco": null,
-  "foto": "img/produtos/f16.webp",
+  "foto": "img/produtos/duralight.webp",
   "revisar": null
  },
  {
@@ -620,7 +620,7 @@
   "fabricante": "Cral",
   "tecnologia": "Comum",
   "preco": null,
-  "foto": "img/produtos/f16.webp",
+  "foto": "img/produtos/duralight.webp",
   "revisar": null
  },
  {
@@ -636,7 +636,7 @@
   "fabricante": "Cral",
   "tecnologia": "Comum",
   "preco": null,
-  "foto": "img/produtos/f16.webp",
+  "foto": "img/produtos/duralight.webp",
   "revisar": null
  },
  {
@@ -652,7 +652,7 @@
   "fabricante": "Eletran",
   "tecnologia": "Comum",
   "preco": null,
-  "foto": "img/produtos/f17.webp",
+  "foto": "img/produtos/eletran.webp",
   "revisar": null
  },
  {
@@ -668,7 +668,7 @@
   "fabricante": "Eletran",
   "tecnologia": "Comum",
   "preco": null,
-  "foto": "img/produtos/f17.webp",
+  "foto": "img/produtos/eletran.webp",
   "revisar": "CCA 375 é maior que o do 47Ah (300)"
  },
  {
@@ -684,7 +684,7 @@
   "fabricante": "Eletran",
   "tecnologia": "Comum",
   "preco": null,
-  "foto": "img/produtos/f17.webp",
+  "foto": "img/produtos/eletran.webp",
   "revisar": null
  },
  {
@@ -700,7 +700,7 @@
   "fabricante": "Eletran",
   "tecnologia": "Comum",
   "preco": null,
-  "foto": "img/produtos/f17.webp",
+  "foto": "img/produtos/eletran.webp",
   "revisar": null
  },
  {
@@ -716,7 +716,7 @@
   "fabricante": "Eletran",
   "tecnologia": "Comum",
   "preco": null,
-  "foto": "img/produtos/f17.webp",
+  "foto": "img/produtos/eletran.webp",
   "revisar": null
  },
  {
@@ -732,7 +732,7 @@
   "fabricante": "Moura",
   "tecnologia": "Comum",
   "preco": null,
-  "foto": "img/produtos/f18.webp",
+  "foto": "img/produtos/zetta.webp",
   "revisar": null
  },
  {
@@ -748,7 +748,7 @@
   "fabricante": "Moura",
   "tecnologia": "Comum",
   "preco": null,
-  "foto": "img/produtos/f18.webp",
+  "foto": "img/produtos/zetta.webp",
   "revisar": null
  },
  {
@@ -764,7 +764,7 @@
   "fabricante": "Moura",
   "tecnologia": "Comum",
   "preco": null,
-  "foto": "img/produtos/f18.webp",
+  "foto": "img/produtos/zetta.webp",
   "revisar": null
  },
  {
@@ -780,7 +780,7 @@
   "fabricante": "Moura",
   "tecnologia": "Comum",
   "preco": null,
-  "foto": "img/produtos/f18.webp",
+  "foto": "img/produtos/zetta.webp",
   "revisar": null
  },
  {
@@ -796,7 +796,7 @@
   "fabricante": "Moura",
   "tecnologia": "Comum",
   "preco": null,
-  "foto": "img/produtos/f18.webp",
+  "foto": "img/produtos/zetta.webp",
   "revisar": null
  },
  {
@@ -812,7 +812,7 @@
   "fabricante": "Heliar",
   "tecnologia": "Comum",
   "preco": null,
-  "foto": "img/produtos/f19.webp",
+  "foto": "img/produtos/heliar-moto.webp",
   "revisar": null
  },
  {
@@ -828,7 +828,7 @@
   "fabricante": "Heliar",
   "tecnologia": "Comum",
   "preco": null,
-  "foto": "img/produtos/f20.webp",
+  "foto": "img/produtos/heliar-moto.webp",
   "revisar": null
  },
  {
@@ -844,7 +844,7 @@
   "fabricante": "Heliar",
   "tecnologia": "Comum",
   "preco": null,
-  "foto": "img/produtos/f20.webp",
+  "foto": "img/produtos/heliar-moto.webp",
   "revisar": null
  },
  {
@@ -860,7 +860,7 @@
   "fabricante": "Heliar",
   "tecnologia": "Comum",
   "preco": null,
-  "foto": "img/produtos/f20.webp",
+  "foto": "img/produtos/heliar-moto.webp",
   "revisar": "Confirmar o código"
  },
  {
@@ -876,7 +876,7 @@
   "fabricante": "Heliar",
   "tecnologia": "Comum",
   "preco": null,
-  "foto": "img/produtos/f20.webp",
+  "foto": "img/produtos/heliar-moto.webp",
   "revisar": null
  },
  {
@@ -892,7 +892,7 @@
   "fabricante": "Moura",
   "tecnologia": "Comum",
   "preco": null,
-  "foto": "img/produtos/f21.webp",
+  "foto": "img/produtos/moura-moto.webp",
   "revisar": null
  },
  {
@@ -908,7 +908,7 @@
   "fabricante": "Moura",
   "tecnologia": "Comum",
   "preco": null,
-  "foto": "img/produtos/f21.webp",
+  "foto": "img/produtos/moura-moto.webp",
   "revisar": null
  },
  {
@@ -924,7 +924,7 @@
   "fabricante": "Moura",
   "tecnologia": "Comum",
   "preco": null,
-  "foto": "img/produtos/f21.webp",
+  "foto": "img/produtos/moura-moto.webp",
   "revisar": null
  },
  {
@@ -940,7 +940,7 @@
   "fabricante": "Moura",
   "tecnologia": "Comum",
   "preco": null,
-  "foto": "img/produtos/f21.webp",
+  "foto": "img/produtos/moura-moto.webp",
   "revisar": null
  },
  {
@@ -956,7 +956,7 @@
   "fabricante": "Moura",
   "tecnologia": "Comum",
   "preco": null,
-  "foto": "img/produtos/f21.webp",
+  "foto": "img/produtos/moura-moto.webp",
   "revisar": null
  },
  {
@@ -972,7 +972,7 @@
   "fabricante": "Eletran",
   "tecnologia": "Comum",
   "preco": null,
-  "foto": "img/produtos/f22.webp",
+  "foto": "img/produtos/eletran-caminhao.webp",
   "revisar": null
  },
  {
@@ -988,7 +988,7 @@
   "fabricante": "Eletran",
   "tecnologia": "Comum",
   "preco": null,
-  "foto": "img/produtos/f22.webp",
+  "foto": "img/produtos/eletran-caminhao.webp",
   "revisar": null
  },
  {
@@ -1004,7 +1004,7 @@
   "fabricante": "Eletran",
   "tecnologia": "Comum",
   "preco": null,
-  "foto": "img/produtos/f22.webp",
+  "foto": "img/produtos/eletran-caminhao.webp",
   "revisar": null
  },
  {
@@ -1020,7 +1020,7 @@
   "fabricante": "Eletran",
   "tecnologia": "Comum",
   "preco": null,
-  "foto": "img/produtos/f22.webp",
+  "foto": "img/produtos/eletran-caminhao.webp",
   "revisar": null
  },
  {
@@ -1036,7 +1036,7 @@
   "fabricante": "Eletran",
   "tecnologia": "Comum",
   "preco": null,
-  "foto": "img/produtos/f22.webp",
+  "foto": "img/produtos/eletran-caminhao.webp",
   "revisar": null
  },
  {
@@ -1052,7 +1052,7 @@
   "fabricante": "Heliar",
   "tecnologia": "Comum",
   "preco": null,
-  "foto": "img/produtos/f23.webp",
+  "foto": "img/produtos/heliar-rt100le.webp",
   "revisar": null
  },
  {
@@ -1068,7 +1068,7 @@
   "fabricante": "Heliar",
   "tecnologia": "Comum",
   "preco": null,
-  "foto": "img/produtos/f24.webp",
+  "foto": "img/produtos/heliar-caminhao.webp",
   "revisar": "Foto é do arquivo RTV150TD"
  },
  {
@@ -1084,7 +1084,7 @@
   "fabricante": "Heliar",
   "tecnologia": "Comum",
   "preco": null,
-  "foto": "img/produtos/f25.webp",
+  "foto": "img/produtos/heliar-caminhao.webp",
   "revisar": "Conferir foto"
  },
  {
@@ -1100,7 +1100,7 @@
   "fabricante": "Heliar",
   "tecnologia": "Comum",
   "preco": null,
-  "foto": "img/produtos/f25.webp",
+  "foto": "img/produtos/heliar-caminhao.webp",
   "revisar": "Conferir foto"
  },
  {
@@ -1116,7 +1116,7 @@
   "fabricante": "Heliar",
   "tecnologia": "Comum",
   "preco": null,
-  "foto": "img/produtos/f25.webp",
+  "foto": "img/produtos/heliar-caminhao.webp",
   "revisar": "Conferir foto"
  },
  {
@@ -1132,7 +1132,7 @@
   "fabricante": "Moura",
   "tecnologia": "Comum",
   "preco": null,
-  "foto": "img/produtos/f26.webp",
+  "foto": "img/produtos/moura-caminhao.webp",
   "revisar": null
  },
  {
@@ -1148,7 +1148,7 @@
   "fabricante": "Moura",
   "tecnologia": "Comum",
   "preco": null,
-  "foto": "img/produtos/f26.webp",
+  "foto": "img/produtos/moura-caminhao.webp",
   "revisar": null
  },
  {
@@ -1164,7 +1164,7 @@
   "fabricante": "Moura",
   "tecnologia": "Comum",
   "preco": null,
-  "foto": "img/produtos/f26.webp",
+  "foto": "img/produtos/moura-caminhao.webp",
   "revisar": null
  },
  {
@@ -1180,7 +1180,7 @@
   "fabricante": "Moura",
   "tecnologia": "Comum",
   "preco": null,
-  "foto": "img/produtos/f26.webp",
+  "foto": "img/produtos/moura-caminhao.webp",
   "revisar": null
  },
  {
@@ -1196,7 +1196,7 @@
   "fabricante": "Moura",
   "tecnologia": "Comum",
   "preco": null,
-  "foto": "img/produtos/f26.webp",
+  "foto": "img/produtos/moura-caminhao.webp",
   "revisar": null
  },
  {
@@ -1212,7 +1212,7 @@
   "fabricante": "Heliar",
   "tecnologia": "Comum",
   "preco": null,
-  "foto": "img/produtos/f27.webp",
+  "foto": null,
   "revisar": "Conferir foto"
  },
  {
@@ -1228,7 +1228,7 @@
   "fabricante": "Heliar",
   "tecnologia": "Comum",
   "preco": null,
-  "foto": "img/produtos/f27.webp",
+  "foto": null,
   "revisar": null
  },
  {
@@ -1244,7 +1244,7 @@
   "fabricante": "Eletran",
   "tecnologia": "Comum",
   "preco": null,
-  "foto": "img/produtos/f28.webp",
+  "foto": "img/produtos/eletran-van.webp",
   "revisar": null
  },
  {
@@ -1260,7 +1260,7 @@
   "fabricante": "Eletran",
   "tecnologia": "Comum",
   "preco": null,
-  "foto": "img/produtos/f28.webp",
+  "foto": "img/produtos/eletran-van.webp",
   "revisar": null
  },
  {
@@ -1276,7 +1276,7 @@
   "fabricante": "Eletran",
   "tecnologia": "Comum",
   "preco": null,
-  "foto": "img/produtos/f28.webp",
+  "foto": "img/produtos/eletran-van.webp",
   "revisar": null
  },
  {
@@ -1292,7 +1292,7 @@
   "fabricante": "Heliar",
   "tecnologia": "Comum",
   "preco": null,
-  "foto": "img/produtos/f29.webp",
+  "foto": "img/produtos/heliar-hg95md.webp",
   "revisar": "Conferir foto"
  },
  {
@@ -1308,7 +1308,7 @@
   "fabricante": "Heliar",
   "tecnologia": "Comum",
   "preco": null,
-  "foto": "img/produtos/f29.webp",
+  "foto": "img/produtos/heliar-hg95md.webp",
   "revisar": "Conferir foto"
  },
  {
@@ -1324,7 +1324,7 @@
   "fabricante": "Heliar",
   "tecnologia": "Comum",
   "preco": null,
-  "foto": "img/produtos/f29.webp",
+  "foto": "img/produtos/heliar-hg95md.webp",
   "revisar": "Conferir foto"
  },
  {
@@ -1340,7 +1340,7 @@
   "fabricante": "Heliar",
   "tecnologia": "Comum",
   "preco": null,
-  "foto": "img/produtos/f29.webp",
+  "foto": "img/produtos/heliar-hg95md.webp",
   "revisar": "Conferir foto"
  },
  {
@@ -1356,7 +1356,7 @@
   "fabricante": "Heliar",
   "tecnologia": "Comum",
   "preco": null,
-  "foto": "img/produtos/f29.webp",
+  "foto": "img/produtos/heliar-hg95md.webp",
   "revisar": null
  },
  {
@@ -1372,7 +1372,7 @@
   "fabricante": "Moura",
   "tecnologia": "Comum",
   "preco": null,
-  "foto": "img/produtos/f01.webp",
+  "foto": "img/produtos/moura.webp",
   "revisar": null
  },
  {
@@ -1388,7 +1388,7 @@
   "fabricante": "Moura",
   "tecnologia": "Comum",
   "preco": null,
-  "foto": "img/produtos/f01.webp",
+  "foto": "img/produtos/moura.webp",
   "revisar": null
  },
  {
@@ -1404,7 +1404,7 @@
   "fabricante": "Moura",
   "tecnologia": "Comum",
   "preco": null,
-  "foto": "img/produtos/f01.webp",
+  "foto": "img/produtos/moura.webp",
   "revisar": null
  },
  {
@@ -1420,7 +1420,7 @@
   "fabricante": "Moura",
   "tecnologia": "Comum",
   "preco": null,
-  "foto": "img/produtos/f01.webp",
+  "foto": "img/produtos/moura.webp",
   "revisar": null
  },
  {
@@ -1436,7 +1436,7 @@
   "fabricante": "Heliar",
   "tecnologia": "Comum",
   "preco": null,
-  "foto": "img/produtos/f30.webp",
+  "foto": "img/produtos/heliar-freedom.webp",
   "revisar": null
  },
  {
@@ -1452,7 +1452,7 @@
   "fabricante": "Heliar",
   "tecnologia": "Comum",
   "preco": null,
-  "foto": "img/produtos/f30.webp",
+  "foto": "img/produtos/heliar-freedom.webp",
   "revisar": null
  },
  {
@@ -1468,7 +1468,7 @@
   "fabricante": "Heliar",
   "tecnologia": "Comum",
   "preco": null,
-  "foto": "img/produtos/f30.webp",
+  "foto": "img/produtos/heliar-freedom.webp",
   "revisar": null
  },
  {
@@ -1484,7 +1484,7 @@
   "fabricante": "Heliar",
   "tecnologia": "Comum",
   "preco": null,
-  "foto": "img/produtos/f30.webp",
+  "foto": "img/produtos/heliar-freedom.webp",
   "revisar": "Aparece duas vezes no site"
  },
  {
@@ -1500,7 +1500,7 @@
   "fabricante": "Heliar",
   "tecnologia": "Comum",
   "preco": null,
-  "foto": "img/produtos/f30.webp",
+  "foto": "img/produtos/heliar-freedom.webp",
   "revisar": null
  },
  {
@@ -1516,7 +1516,7 @@
   "fabricante": "Moura",
   "tecnologia": "Comum",
   "preco": null,
-  "foto": "img/produtos/f31.webp",
+  "foto": "img/produtos/moura-estacionaria.webp",
   "revisar": "Site mostra CCA XXX"
  },
  {
@@ -1532,7 +1532,7 @@
   "fabricante": "Moura",
   "tecnologia": "Comum",
   "preco": null,
-  "foto": "img/produtos/f31.webp",
+  "foto": "img/produtos/moura-estacionaria.webp",
   "revisar": "Site mostra CCA XXX"
  },
  {
@@ -1548,7 +1548,7 @@
   "fabricante": "Moura",
   "tecnologia": "Comum",
   "preco": null,
-  "foto": "img/produtos/f31.webp",
+  "foto": "img/produtos/moura-estacionaria.webp",
   "revisar": "Site mostra CCA XXX"
  },
  {
@@ -1564,7 +1564,7 @@
   "fabricante": "Moura",
   "tecnologia": "Comum",
   "preco": null,
-  "foto": "img/produtos/f31.webp",
+  "foto": "img/produtos/moura-estacionaria.webp",
   "revisar": "Site mostra CCA XXX"
  },
  {
@@ -1580,7 +1580,7 @@
   "fabricante": "Moura",
   "tecnologia": "Comum",
   "preco": null,
-  "foto": "img/produtos/f31.webp",
+  "foto": "img/produtos/moura-estacionaria.webp",
   "revisar": "Site mostra CCA XXX"
  },
  {
@@ -1596,7 +1596,7 @@
   "fabricante": "Heliar",
   "tecnologia": "Comum",
   "preco": null,
-  "foto": "img/produtos/f32.webp",
+  "foto": "img/produtos/heliar-nobreak.webp",
   "revisar": null
  },
  {
@@ -1612,7 +1612,7 @@
   "fabricante": "Heliar",
   "tecnologia": "Comum",
   "preco": null,
-  "foto": "img/produtos/f32.webp",
+  "foto": "img/produtos/heliar-nobreak.webp",
   "revisar": null
  },
  {
@@ -1628,7 +1628,7 @@
   "fabricante": "Heliar",
   "tecnologia": "Comum",
   "preco": null,
-  "foto": "img/produtos/f32.webp",
+  "foto": "img/produtos/heliar-nobreak.webp",
   "revisar": null
  },
  {
@@ -1644,7 +1644,7 @@
   "fabricante": "Heliar",
   "tecnologia": "Comum",
   "preco": null,
-  "foto": "img/produtos/f32.webp",
+  "foto": "img/produtos/heliar-nobreak.webp",
   "revisar": null
  },
  {
@@ -1660,7 +1660,7 @@
   "fabricante": "Moura",
   "tecnologia": "Comum",
   "preco": null,
-  "foto": "img/produtos/f33.webp",
+  "foto": "img/produtos/moura-nobreak.webp",
   "revisar": null
  },
  {
@@ -1676,7 +1676,7 @@
   "fabricante": "Moura",
   "tecnologia": "Comum",
   "preco": null,
-  "foto": "img/produtos/f33.webp",
+  "foto": "img/produtos/moura-nobreak.webp",
   "revisar": null
  },
  {
@@ -1692,7 +1692,7 @@
   "fabricante": "Moura",
   "tecnologia": "Comum",
   "preco": null,
-  "foto": "img/produtos/f33.webp",
+  "foto": "img/produtos/moura-nobreak.webp",
   "revisar": null
  },
  {
@@ -1708,7 +1708,7 @@
   "fabricante": "Moura",
   "tecnologia": "Comum",
   "preco": null,
-  "foto": "img/produtos/f33.webp",
+  "foto": "img/produtos/moura-nobreak.webp",
   "revisar": null
  },
  {
@@ -1724,7 +1724,7 @@
   "fabricante": "Moura",
   "tecnologia": "Comum",
   "preco": null,
-  "foto": "img/produtos/f33.webp",
+  "foto": "img/produtos/moura-nobreak.webp",
   "revisar": null
  }
 ]
