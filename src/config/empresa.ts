@@ -5,7 +5,7 @@
 export const WHATSAPP_NUMBER = "5511998073326";
 
 export const EMPRESA = {
-  nome: "Baterias Batel",
+  nome: "Batel Baterias",
   descricao:
     "Loja especializada em baterias automotivas em Vila Perus, São Paulo. Baterias para carro, moto, utilitário e veículos pesados.",
   whatsappTexto: "(11) 99807-3326",
@@ -27,7 +27,7 @@ export const EMPRESA = {
   ],
   avaliacoesGoogle: 79,
   links: {
-    mapa: "https://www.google.com/maps/search/?api=1&query=BATERIAS+BATEL+Rua+Mogeiro+407+Vila+Perus+Sao+Paulo",
+    mapa: "https://www.google.com/maps/search/?api=1&query=Batel+Baterias+Rua+Mogeiro+407+Vila+Perus+Sao+Paulo",
     mapaEmbed: "https://www.google.com/maps?q=Rua+Mogeiro+407+Vila+Perus+Sao+Paulo+SP&output=embed",
     avaliacoes: "https://www.google.com/search?q=batel+baterias+sao+paulo",
   },
@@ -36,9 +36,9 @@ export const EMPRESA = {
 
 /** Mensagens que abrem prontas no WhatsApp. */
 export const MENSAGENS = {
-  principal: "Olá! Conheci a Baterias Batel pelo site e gostaria de solicitar um orçamento.",
+  principal: "Olá! Conheci a Batel Baterias pelo site e gostaria de solicitar um orçamento.",
   produtos: "Olá! Tenho interesse em uma bateria para meu veículo. Gostaria de consultar valores e disponibilidade.",
-  atendimento: "Olá! Gostaria de falar com um atendente da Baterias Batel.",
+  atendimento: "Olá! Gostaria de falar com um atendente da Batel Baterias.",
   produto: (nome: string) =>
     `Olá! Tenho interesse na bateria ${nome}. Gostaria de saber o preço e a disponibilidade.`,
   categoria: (nome: string) =>

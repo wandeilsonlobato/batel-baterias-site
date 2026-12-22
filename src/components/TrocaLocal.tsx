@@ -19,7 +19,7 @@ export function TrocaLocal() {
         <div className="mx-auto flex max-w-6xl flex-col gap-5 md:flex-row md:items-center md:justify-between">
           <div>
             <p className="titulo text-2xl">Precisa trocar a bateria?</p>
-            <p className="mt-1.5 text-[15px] text-white/70">Fale direto com a Baterias Batel e encontre a solução ideal para seu veículo.</p>
+            <p className="mt-1.5 text-[15px] text-white/70">Fale direto com a Batel Baterias e encontre a solução ideal para seu veículo.</p>
           </div>
           <BotaoWhats mensagem={MENSAGENS.atendimento} className="self-start md:self-auto">Chamar no WhatsApp</BotaoWhats>
         </div>
@@ -50,7 +50,7 @@ export function TrocaLocal() {
             </div>
           </div>
           <div className="overflow-hidden rounded-lg border border-black/8 bg-white">
-            <iframe title="Mapa da Baterias Batel na Rua Mogeiro, 407, Vila Perus" src={EMPRESA.links.mapaEmbed}
+            <iframe title="Mapa da Batel Baterias na Rua Mogeiro, 407, Vila Perus" src={EMPRESA.links.mapaEmbed}
                     loading="lazy" referrerPolicy="no-referrer-when-downgrade" className="h-64 w-full border-0 lg:h-full lg:min-h-80" />
           </div>
         </div>

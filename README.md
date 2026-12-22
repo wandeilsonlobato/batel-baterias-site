@@ -1,6 +1,6 @@
-# Baterias Batel — site
+# Batel Baterias — site
 
-Landing page da Baterias Batel (Vila Perus, São Paulo). React + TypeScript + Vite + Tailwind CSS 4.
+Landing page da Batel Baterias (Vila Perus, São Paulo). React + TypeScript + Vite + Tailwind CSS 4.
 
 ## Rodar
 

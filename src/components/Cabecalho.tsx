@@ -40,7 +40,7 @@ export function Cabecalho() {
     <header className={`fixed inset-x-0 top-0 z-40 transition-[background-color,box-shadow,padding] duration-300 ${
       rolou || aberto ? "bg-preto/95 py-2 shadow-[0_1px_0_rgb(255_255_255/.06)] backdrop-blur-md" : "bg-gradient-to-b from-black/60 to-transparent py-3"}`}>
       <div className="mx-auto flex max-w-7xl items-center gap-6 px-5 md:px-8">
-        <a href="#inicio" className="shrink-0" aria-label="Baterias Batel, voltar ao início">
+        <a href="#inicio" className="shrink-0" aria-label="Batel Baterias, voltar ao início">
           <img src="/img/logo-clara.webp" alt="Batel Baterias" width={480} height={208}
                className={`w-auto transition-[height] duration-300 ${rolou ? "h-9" : "h-10 md:h-11"}`} />
         </a>

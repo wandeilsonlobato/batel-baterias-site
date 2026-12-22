@@ -34,13 +34,13 @@ export function Rodape() {
         <div>
           <h2 className="font-titulo text-sm font-bold text-white">Siga-nos</h2>
           <div className="mt-3 flex gap-2">
-            <a href={EMPRESA.links.avaliacoes} target="_blank" rel="noopener" aria-label="Baterias Batel no Google" className={icone}><IconeGoogle className="size-5" /></a>
-            {EMPRESA.instagram && <a href={`https://www.instagram.com/${EMPRESA.instagram}/`} target="_blank" rel="noopener" aria-label="Instagram da Baterias Batel" className={icone}><IconeInstagram /></a>}
+            <a href={EMPRESA.links.avaliacoes} target="_blank" rel="noopener" aria-label="Batel Baterias no Google" className={icone}><IconeGoogle className="size-5" /></a>
+            {EMPRESA.instagram && <a href={`https://www.instagram.com/${EMPRESA.instagram}/`} target="_blank" rel="noopener" aria-label="Instagram da Batel Baterias" className={icone}><IconeInstagram /></a>}
           </div>
         </div>
       </div>
       <div className="mx-auto mt-10 flex max-w-6xl flex-col gap-3 border-t border-white/8 pt-6 text-xs md:flex-row md:justify-between">
-        <p>© {new Date().getFullYear()} Baterias Batel. Todos os direitos reservados.</p>
+        <p>© {new Date().getFullYear()} Batel Baterias. Todos os direitos reservados.</p>
         <button type="button" onClick={() => dlg.current?.showModal()} className="text-left hover:text-white hover:underline underline-offset-4">Política de Privacidade</button>
       </div>
 

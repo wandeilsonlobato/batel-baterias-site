@@ -10,7 +10,7 @@ export function Sobre() {
         <div>
           <TituloSecao id="sobre-titulo" titulo="Compromisso com você e com seu veículo" />
           <p className="mt-4 max-w-lg text-[15px] leading-relaxed text-grafite/80">
-            A Baterias Batel é uma loja especializada em baterias automotivas, localizada em Vila Perus, São Paulo. Nosso objetivo é oferecer variedade, atendimento de qualidade e soluções para quem busca confiança na hora de cuidar da energia do seu veículo.
+            A Batel Baterias é uma loja especializada em baterias automotivas, localizada em Vila Perus, São Paulo. Nosso objetivo é oferecer variedade, atendimento de qualidade e soluções para quem busca confiança na hora de cuidar da energia do seu veículo.
           </p>
           <dl className="mt-6 flex gap-10 text-sm">
             <div><dt className="text-xs text-prata">Na região desde</dt><dd className="mt-0.5 font-titulo text-2xl font-bold">2012</dd></div>
