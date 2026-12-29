@@ -6,7 +6,7 @@
 export default [
   ["Contato", "WhatsApp", "whatsapp", "(11) 99807-3326", "volta"],
   ["Contato", "Telefone fixo", "telefone", "(11) 3918-8657", "some"],
-  ["Contato", "E-mail", "email", "contato@bateriasbatel.com.br", "volta"],
+  ["Contato", "E-mail", "email", "bateriasbatel@gmail.com", "volta"],
   ["Contato", "Instagram (só o nome)", "instagram", "batelbaterias", "some"],
   ["Contato", "Rua e número", "rua", "Rua Mogeiro, 407", "volta"],
   ["Contato", "Bairro", "bairro", "Vila Perus", "volta"],
