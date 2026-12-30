@@ -40,8 +40,9 @@ export function Rodape() {
           </div>
         </div>
       </div>
-      <div className="mx-auto mt-10 flex max-w-6xl flex-col gap-3 border-t border-white/8 pt-6 text-xs md:flex-row md:justify-between">
+      <div className="mx-auto mt-10 flex max-w-6xl flex-col gap-3 border-t border-white/8 pt-6 text-xs md:flex-row md:justify-between md:pr-20 2xl:pr-0">
         <p>© {new Date().getFullYear()} Batel Baterias. Todos os direitos reservados.</p>
+        <a href="https://lorestech.com.br" target="_blank" rel="noopener" className="w-fit hover:text-white hover:underline underline-offset-4 max-md:order-last">Site por lores tech</a>
         <button type="button" onClick={() => dlg.current?.showModal()} className="text-left hover:text-white hover:underline underline-offset-4">Política de Privacidade</button>
       </div>
 
